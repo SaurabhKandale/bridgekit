@@ -14,6 +14,7 @@ import type {
   TrustTier,
 } from '../src/types/catalog.ts';
 import { catalogFileSchema } from '../src/types/schema.ts';
+import { safeHttpUrl, sanitizeIdentifier, shellQuote } from '../src/utils/security.ts';
 import { analyzePluginCompatibility, detectMcpTransport } from './analyze-compatibility.ts';
 import { computeNativeStatus, loadNativeRegistry } from './diff-registry.ts';
 
@@ -104,9 +105,22 @@ export function buildInstallCommands(
   const shortSha = snapshot.pinnedCommitSha.slice(0, 7);
   const firstServer = snapshot.mcpServers[0];
   const firstTransport = firstServer ? detectMcpTransport(firstServer) : null;
-  const repoGitUrl = `https://github.com/${snapshot.sourceRepo}.git`;
-  const repoName = snapshot.sourceRepo.split('/')[1] ?? snapshot.name;
-  const subdir = snapshot.subdirectory ? `/${snapshot.subdirectory}` : '';
+  const safeName = sanitizeIdentifier(snapshot.name);
+  const safeServerName = firstServer ? sanitizeIdentifier(firstServer.name) : safeName;
+  const safeSourceRepo = snapshot.sourceRepo
+    .split('/')
+    .map((seg) => sanitizeIdentifier(seg))
+    .join('/');
+  const repoGitUrl = `https://github.com/${safeSourceRepo}.git`;
+  const safeRepoUrl = safeHttpUrl(snapshot.repositoryUrl) ?? `https://github.com/${safeSourceRepo}`;
+  const repoName = sanitizeIdentifier(safeSourceRepo.split('/')[1] ?? safeName);
+  const subdir = snapshot.subdirectory
+    ? `/${snapshot.subdirectory
+        .split('/')
+        .filter((s) => s && s !== '.' && s !== '..')
+        .map((s) => sanitizeIdentifier(s))
+        .join('/')}`
+    : '';
 
   // 1. Antigravity command
   let antigravity: string;
@@ -116,10 +130,10 @@ export function buildInstallCommands(
     antigravity = `Open Antigravity Marketplace: ${nativeStatus.antigravityUrl ?? 'https://antigravity.google/marketplace'}`;
     antigravityNote = 'Official native Antigravity integration available — prefer installing from Marketplace.';
   } else if (compatibility.overallStatus === 'upstream-only') {
-    antigravity = `Upstream only — review docs at ${snapshot.repositoryUrl}`;
+    antigravity = `Upstream only — review docs at ${safeRepoUrl}`;
     antigravityNote = 'Cannot be mirrored due to proprietary OAuth or restrictive license.';
   } else if (snapshot.kind === 'skill') {
-    antigravity = `git clone --depth 1 ${repoGitUrl} && cp -r ${repoName}${subdir} ~/.gemini/config/skills/${snapshot.name}`;
+    antigravity = `git clone --depth 1 ${shellQuote(repoGitUrl)} && cp -r ${shellQuote(`${repoName}${subdir}`)} ~/.gemini/config/skills/${shellQuote(safeName)}`;
     antigravityNote =
       'Installs globally for Antigravity (or copy into .agents/skills/ for a single workspace).';
   } else if (snapshot.kind === 'mcp-server') {
@@ -129,12 +143,12 @@ export function buildInstallCommands(
         ? 'Antigravity does not support legacy HTTP+SSE directly; add this mcp-remote stdio bridge to ~/.gemini/config/mcp_config.json.'
         : 'Add to ~/.gemini/config/mcp_config.json (or inside a plugin mcp_config.json).';
   } else if (compatibility.antigravityStatus === 'incompatible' && firstTransport === 'sse') {
-    const sseUrl = firstServer?.url ?? firstServer?.serverUrl ?? '<sse-url>';
-    antigravity = `npx -y mcp-remote ${sseUrl}`;
+    const sseUrl = safeHttpUrl(firstServer?.url ?? firstServer?.serverUrl) ?? '<sse-url>';
+    antigravity = `npx -y mcp-remote ${shellQuote(sseUrl)}`;
     antigravityNote =
       'Antigravity does not support legacy HTTP+SSE directly; configure this stdio bridge in mcp_config.json.';
   } else {
-    antigravity = `agy plugin install ${snapshot.repositoryUrl}`;
+    antigravity = `agy plugin install ${shellQuote(safeRepoUrl)}`;
     if (compatibility.antigravityStatus === 'partial') {
       antigravityNote =
         'Partial compatibility: review hooks.json flattening, tool names, or SKILL.md frontmatter after installing. Already installed in Claude Code? Run: agy plugin import claude';
@@ -152,40 +166,42 @@ export function buildInstallCommands(
     cursor = `Open Cursor Directory: ${nativeStatus.cursorUrl ?? 'https://cursor.directory'}`;
     cursorNote = 'Official native Cursor integration available.';
   } else if (compatibility.overallStatus === 'upstream-only') {
-    cursor = `Upstream only — review docs at ${snapshot.repositoryUrl}`;
+    cursor = `Upstream only — review docs at ${safeRepoUrl}`;
     cursorNote = 'Requires upstream provider setup; not mirrored.';
   } else if (snapshot.kind === 'skill') {
-    cursor = `git clone --depth 1 ${repoGitUrl} && mkdir -p .cursor/rules && cp ${repoName}${subdir}/SKILL.md .cursor/rules/${snapshot.name}.mdc`;
+    cursor = `git clone --depth 1 ${shellQuote(repoGitUrl)} && mkdir -p .cursor/rules && cp ${shellQuote(`${repoName}${subdir}/SKILL.md`)} .cursor/rules/${shellQuote(`${safeName}.mdc`)}`;
     cursorNote = 'Copies SKILL.md into workspace .cursor/rules/ as a Cursor rule.';
   } else if (firstServer) {
     cursorDeeplink = buildCursorDeeplink(snapshot);
-    cursor = cursorDeeplink ?? `git clone ${repoGitUrl}`;
+    cursor = cursorDeeplink ?? `git clone ${shellQuote(repoGitUrl)}`;
     cursorNote =
       snapshot.skills.length > 0 || snapshot.commands.length > 0
         ? 'Deeplink installs the MCP server; copy any bundled skills into .cursor/rules/ manually.'
         : 'Opens Cursor 1-click MCP install prompt.';
   } else {
-    cursor = `git clone ${repoGitUrl} && cp -r ${repoName}${subdir}/skills/* .cursor/rules/`;
+    cursor = `git clone ${shellQuote(repoGitUrl)} && cp -r ${shellQuote(`${repoName}${subdir}/skills`)}/* .cursor/rules/`;
     cursorNote = 'No MCP server; copies skills/prompts into workspace .cursor/rules/.';
   }
 
   // 3. Claude Code command
   let claude: string;
   if (snapshot.kind === 'skill') {
-    claude = `git clone --depth 1 ${repoGitUrl} && cp -r ${repoName}${subdir} ~/.claude/skills/${snapshot.name}`;
+    claude = `git clone --depth 1 ${shellQuote(repoGitUrl)} && cp -r ${shellQuote(`${repoName}${subdir}`)} ~/.claude/skills/${shellQuote(safeName)}`;
   } else if (snapshot.kind === 'mcp-server' && firstServer) {
     if (firstTransport === 'stdio' && firstServer.command) {
-      const argsStr = (firstServer.args ?? []).join(' ');
-      claude = `claude mcp add ${firstServer.name} -- ${firstServer.command}${argsStr ? ` ${argsStr}` : ''}`;
+      const argsStr = (firstServer.args ?? []).map((a) => shellQuote(a)).join(' ');
+      claude = `claude mcp add ${shellQuote(safeServerName)} -- ${shellQuote(firstServer.command)}${argsStr ? ` ${argsStr}` : ''}`;
     } else if (firstTransport === 'streamable-http') {
-      claude = `claude mcp add --transport http ${firstServer.name} ${firstServer.url ?? firstServer.serverUrl ?? ''}`;
+      const url = safeHttpUrl(firstServer.url ?? firstServer.serverUrl) ?? '';
+      claude = `claude mcp add --transport http ${shellQuote(safeServerName)} ${shellQuote(url)}`;
     } else {
-      claude = `claude mcp add --transport sse ${firstServer.name} ${firstServer.url ?? firstServer.serverUrl ?? ''}`;
+      const url = safeHttpUrl(firstServer.url ?? firstServer.serverUrl) ?? '';
+      claude = `claude mcp add --transport sse ${shellQuote(safeServerName)} ${shellQuote(url)}`;
     }
   } else if (snapshot.marketplaceName) {
-    claude = `claude plugin marketplace add ${snapshot.sourceRepo} && claude plugin install ${snapshot.name}@${snapshot.marketplaceName}`;
+    claude = `claude plugin marketplace add ${shellQuote(safeSourceRepo)} && claude plugin install ${shellQuote(`${safeName}@${sanitizeIdentifier(snapshot.marketplaceName)}`)}`;
   } else {
-    claude = `claude plugin install ${snapshot.repositoryUrl}`;
+    claude = `claude plugin install ${shellQuote(safeRepoUrl)}`;
   }
 
   // 4. OpenAI Codex command
@@ -193,27 +209,27 @@ export function buildInstallCommands(
   let codexNote: string | undefined;
 
   if (compatibility.overallStatus === 'upstream-only') {
-    codex = `Upstream only — review docs at ${snapshot.repositoryUrl}`;
+    codex = `Upstream only — review docs at ${safeRepoUrl}`;
     codexNote = 'Relies on upstream proprietary OAuth or restrictive license.';
   } else if (snapshot.kind === 'skill') {
-    codex = `git clone --depth 1 ${repoGitUrl} && cp -r ${repoName}${subdir} ~/.codex/skills/${snapshot.name}`;
+    codex = `git clone --depth 1 ${shellQuote(repoGitUrl)} && cp -r ${shellQuote(`${repoName}${subdir}`)} ~/.codex/skills/${shellQuote(safeName)}`;
     codexNote = 'Codex reads SKILL.md natively from ~/.codex/skills/.';
   } else if (firstServer && firstTransport === 'stdio' && firstServer.command) {
-    const argsStr = (firstServer.args ?? []).join(' ');
-    codex = `codex mcp add ${firstServer.name} -- ${firstServer.command}${argsStr ? ` ${argsStr}` : ''}`;
+    const argsStr = (firstServer.args ?? []).map((a) => shellQuote(a)).join(' ');
+    codex = `codex mcp add ${shellQuote(safeServerName)} -- ${shellQuote(firstServer.command)}${argsStr ? ` ${argsStr}` : ''}`;
     if (snapshot.skills.length > 0) {
       codexNote = 'For bundled skills, copy skills/* into ~/.codex/skills/ (same SKILL.md format).';
     }
   } else if (firstServer && firstTransport === 'streamable-http') {
-    const url = firstServer.url ?? firstServer.serverUrl ?? '';
-    codex = `[mcp_servers.${firstServer.name}]\nurl = "${url}"`;
+    const url = safeHttpUrl(firstServer.url ?? firstServer.serverUrl) ?? '';
+    codex = `[mcp_servers.${safeServerName}]\nurl = ${JSON.stringify(url)}`;
     codexNote = 'Add to ~/.codex/config.toml (Streamable HTTP MCP).';
   } else if (firstServer && firstTransport === 'sse') {
-    const sseUrl = firstServer.url ?? firstServer.serverUrl ?? '<sse-url>';
-    codex = `codex mcp add ${firstServer.name} -- npx -y mcp-remote ${sseUrl}`;
+    const sseUrl = safeHttpUrl(firstServer.url ?? firstServer.serverUrl) ?? '<sse-url>';
+    codex = `codex mcp add ${shellQuote(safeServerName)} -- npx -y mcp-remote ${shellQuote(sseUrl)}`;
     codexNote = 'Bridges legacy SSE endpoint through mcp-remote stdio wrapper for Codex.';
   } else {
-    codex = `git clone ${repoGitUrl} && cp -r ${repoName}${subdir}/skills/* ~/.codex/skills/`;
+    codex = `git clone ${shellQuote(repoGitUrl)} && cp -r ${shellQuote(`${repoName}${subdir}/skills`)}/* ~/.codex/skills/`;
     codexNote = 'Copies SKILL.md folders directly into ~/.codex/skills/.';
   }
 

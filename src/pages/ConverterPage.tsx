@@ -19,6 +19,13 @@ import {
   type ConfigAnalysisResult,
   parseGithubRepoInput,
 } from '../utils/configConverter.ts';
+import {
+  isRawGithubUrl,
+  safeCursorDeeplink,
+  safeHttpUrl,
+  sanitizeIdentifier,
+  shellQuote,
+} from '../utils/security.ts';
 
 interface ConverterPageProps {
   preferredAgent: AgentTarget;
@@ -196,10 +203,13 @@ export function ConverterPage({
       else if (hasMcpJson) detectedKind = 'mcp-server';
       else if (hasSkillMd) detectedKind = 'skill';
 
-      // If .mcp.json exists at root, fetch and analyze it automatically
+      // If .mcp.json exists at root, fetch and analyze it automatically (only from raw.githubusercontent.com)
       let embeddedConfigAnalysis: ConfigAnalysisResult | undefined;
       const mcpEntry = contents.find(
-        (c) => (c.name === '.mcp.json' || c.name === 'mcp.json') && c.download_url,
+        (c) =>
+          (c.name === '.mcp.json' || c.name === 'mcp.json') &&
+          typeof c.download_url === 'string' &&
+          isRawGithubUrl(c.download_url),
       );
       if (mcpEntry?.download_url) {
         try {
@@ -214,8 +224,10 @@ export function ConverterPage({
         }
       }
 
-      const repoSlug = `${parsed.owner}/${parsed.repo}`;
-      const repoUrl = meta.html_url || `https://github.com/${repoSlug}`;
+      const safeOwner = sanitizeIdentifier(parsed.owner);
+      const safeRepo = sanitizeIdentifier(parsed.repo);
+      const repoSlug = `${safeOwner}/${safeRepo}`;
+      const repoUrl = safeHttpUrl(meta.html_url) ?? `https://github.com/${repoSlug}`;
 
       const notes: RepoInspectionResult['notes'] = [];
       if (hasHooksJson) {
@@ -252,16 +264,16 @@ export function ConverterPage({
           }
         : detectedKind === 'skill'
           ? {
-              antigravity: `npx skills add ${repoSlug}`,
-              cursor: `npx skills add ${repoSlug} --agent cursor`,
-              claude: `npx skills add ${repoSlug} --agent claude-code`,
-              codex: `npx skills add ${repoSlug} --agent codex`,
+              antigravity: `npx skills add ${shellQuote(repoSlug)}`,
+              cursor: `npx skills add ${shellQuote(repoSlug)} --agent cursor`,
+              claude: `npx skills add ${shellQuote(repoSlug)} --agent claude-code`,
+              codex: `npx skills add ${shellQuote(repoSlug)} --agent codex`,
             }
           : {
-              antigravity: `agy plugin install ${repoUrl}`,
-              cursor: `git clone ${repoUrl} && cp -r ${parsed.repo}/skills/* .cursor/rules/`,
-              claude: `claude plugin install ${repoSlug}`,
-              codex: `git clone ${repoUrl} ~/.codex/skills/${parsed.repo}`,
+              antigravity: `agy plugin install ${shellQuote(repoUrl)}`,
+              cursor: `git clone ${shellQuote(repoUrl)} && cp -r ${shellQuote(safeRepo)}/skills/* .cursor/rules/`,
+              claude: `claude plugin install ${shellQuote(repoSlug)}`,
+              codex: `git clone ${shellQuote(repoUrl)} ~/.codex/skills/${shellQuote(safeRepo)}`,
             };
 
       setRepoResult({
@@ -447,9 +459,10 @@ export function ConverterPage({
                         </span>
 
                         <div className="flex items-center gap-1.5">
-                          {preferredAgent === 'cursor' && analysis.result.outputs.cursorDeeplink ? (
+                          {preferredAgent === 'cursor' &&
+                          safeCursorDeeplink(analysis.result.outputs.cursorDeeplink) ? (
                             <a
-                              href={analysis.result.outputs.cursorDeeplink}
+                              href={safeCursorDeeplink(analysis.result.outputs.cursorDeeplink)}
                               className="inline-flex min-h-[28px] items-center gap-1 rounded-md bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-700 hover:bg-sky-500/25 dark:text-sky-300"
                             >
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />

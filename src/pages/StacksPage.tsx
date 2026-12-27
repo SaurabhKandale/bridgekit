@@ -9,6 +9,7 @@ import {
 import { useMemo, useState } from 'react';
 import { EntryKindBadge } from '../components/StatusBadges.tsx';
 import type { AgentTarget, CatalogPlugin } from '../types/catalog.ts';
+import { isSafeKey } from '../utils/security.ts';
 
 interface StacksPageProps {
   allEntries: CatalogPlugin[];
@@ -83,7 +84,7 @@ function buildCombinedSetup(
   tools: CatalogPlugin[],
   agent: AgentTarget,
 ): { mergedMcpJson: string | null; cliCommands: string | null; agentPrompt: string } {
-  const mergedServers: Record<string, unknown> = {};
+  const mergedServers: Record<string, unknown> = Object.create(null) as Record<string, unknown>;
   const cliLines: string[] = [];
 
   for (const tool of tools) {
@@ -92,7 +93,11 @@ function buildCombinedSetup(
       try {
         const parsed = JSON.parse(raw) as { mcpServers?: Record<string, unknown> };
         if (parsed.mcpServers && typeof parsed.mcpServers === 'object') {
-          Object.assign(mergedServers, parsed.mcpServers);
+          for (const [key, val] of Object.entries(parsed.mcpServers)) {
+            if (isSafeKey(key)) {
+              mergedServers[key] = val;
+            }
+          }
           continue;
         }
       } catch {

@@ -1,5 +1,6 @@
 import { AlertTriangle, BadgeCheck, ChevronRight, ExternalLink, ShieldAlert, Star } from 'lucide-react';
 import type { AgentTarget, CatalogPlugin, ToolCompatibilityStatus } from '../types/catalog.ts';
+import { safeHttpUrl } from '../utils/security.ts';
 import { InstallDock } from './InstallDock.tsx';
 import { formatStars } from './PluginCard.tsx';
 
@@ -180,15 +181,17 @@ export function CatalogRow({
               license, so Bridgekit links directly to the official page.
             </p>
             <div className="flex justify-end">
-              <a
-                href={plugin.repositoryUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-zinc-100 dark:text-zinc-950"
-              >
-                <span>Open official page</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              {safeHttpUrl(plugin.repositoryUrl) ? (
+                <a
+                  href={safeHttpUrl(plugin.repositoryUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-zinc-100 dark:text-zinc-950"
+                >
+                  <span>Open official page</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
         ) : (

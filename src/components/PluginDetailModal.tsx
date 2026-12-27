@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { AgentTarget, CatalogPlugin, McpTransport } from '../types/catalog.ts';
+import { safeCursorDeeplink, safeHttpUrl } from '../utils/security.ts';
 import { formatStars } from './PluginCard.tsx';
 import { EntryKindBadge, OverallStatusBadge, ToolStatusPill } from './StatusBadges.tsx';
 
@@ -182,6 +183,8 @@ export function PluginDetailModal({
     window.setTimeout(() => setCopiedId(null), 1800);
   }
 
+  const safeRepoUrl = safeHttpUrl(plugin.repositoryUrl);
+  const safeCursorUrl = safeCursorDeeplink(plugin.installCommands.cursorDeeplink);
   const isUpstreamOnly = plugin.compatibility.overallStatus === 'upstream-only';
   const activeCommand = plugin.installCommands[activeAgent];
   const activeNote =
@@ -293,15 +296,17 @@ export function PluginDetailModal({
                   {formatStars(plugin.stars)}
                 </span>
               ) : null}
-              <a
-                href={plugin.repositoryUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
-              >
-                <span>Source on GitHub ({plugin.sourceRepo})</span>
-                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-              </a>
+              {safeRepoUrl ? (
+                <a
+                  href={safeRepoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                >
+                  <span>Source on GitHub ({plugin.sourceRepo})</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              ) : null}
               <button
                 type="button"
                 onClick={() =>
@@ -356,15 +361,17 @@ export function PluginDetailModal({
                   This tool requires vendor sign-in or uses a restricted license ({plugin.license}),
                   so Bridgekit links directly to its official GitHub page.
                 </p>
-                <a
-                  href={plugin.repositoryUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white hover:opacity-90 dark:bg-zinc-100 dark:text-zinc-950"
-                >
-                  <span>Open official page</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                {safeRepoUrl ? (
+                  <a
+                    href={safeRepoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white hover:opacity-90 dark:bg-zinc-100 dark:text-zinc-950"
+                  >
+                    <span>Open official page</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -406,9 +413,9 @@ export function PluginDetailModal({
                     </span>
 
                     <div className="flex items-center gap-1.5">
-                      {activeAgent === 'cursor' && plugin.installCommands.cursorDeeplink ? (
+                      {activeAgent === 'cursor' && safeCursorUrl ? (
                         <a
-                          href={plugin.installCommands.cursorDeeplink}
+                          href={safeCursorUrl}
                           className="inline-flex min-h-[30px] items-center gap-1 rounded-md bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-700 hover:bg-sky-500/25 dark:text-sky-300"
                         >
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />

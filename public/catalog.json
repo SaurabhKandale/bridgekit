@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-27T10:59:04.617Z",
+  "generatedAt": "2026-12-27T13:35:05.094Z",
   "corsPolicy": "public-read-wildcard",
   "totalPlugins": 100,
   "stats": {
@@ -4293,8 +4293,8 @@
         "cursor": "cursor://anysphere.cursor-deeplink/mcp/install?name=postgres&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBtb2RlbGNvbnRleHRwcm90b2NvbC9zZXJ2ZXItcG9zdGdyZXMiLCIke0RBVEFCQVNFX1VSTH0iXX0%3D",
         "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=postgres&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBtb2RlbGNvbnRleHRwcm90b2NvbC9zZXJ2ZXItcG9zdGdyZXMiLCIke0RBVEFCQVNFX1VSTH0iXX0%3D",
         "cursorNote": "Opens Cursor 1-click MCP install prompt.",
-        "claude": "claude mcp add postgres -- npx -y @modelcontextprotocol/server-postgres ${DATABASE_URL}",
-        "codex": "codex mcp add postgres -- npx -y @modelcontextprotocol/server-postgres ${DATABASE_URL}",
+        "claude": "claude mcp add postgres -- npx -y @modelcontextprotocol/server-postgres '${DATABASE_URL}'",
+        "codex": "codex mcp add postgres -- npx -y @modelcontextprotocol/server-postgres '${DATABASE_URL}'",
         "askAgent": "Find the MCP server \"postgres-mcp-server\" (commit 43bbe58) in Bridgekit catalog.json, verify its compatibility notes for my current agent, and install it if supported."
       },
       "tags": [
@@ -5133,8 +5133,8 @@
         "cursor": "cursor://anysphere.cursor-deeplink/mcp/install?name=redis&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJyZWRpcy1tY3Atc2VydmVyIiwicmVkaXMtbWNwLXNlcnZlciIsIi0tdXJsIiwiJHtSRURJU19VUkx9Il19",
         "cursorDeeplink": "cursor://anysphere.cursor-deeplink/mcp/install?name=redis&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJyZWRpcy1tY3Atc2VydmVyIiwicmVkaXMtbWNwLXNlcnZlciIsIi0tdXJsIiwiJHtSRURJU19VUkx9Il19",
         "cursorNote": "Opens Cursor 1-click MCP install prompt.",
-        "claude": "claude mcp add redis -- uvx --from redis-mcp-server redis-mcp-server --url ${REDIS_URL}",
-        "codex": "codex mcp add redis -- uvx --from redis-mcp-server redis-mcp-server --url ${REDIS_URL}",
+        "claude": "claude mcp add redis -- uvx --from redis-mcp-server redis-mcp-server --url '${REDIS_URL}'",
+        "codex": "codex mcp add redis -- uvx --from redis-mcp-server redis-mcp-server --url '${REDIS_URL}'",
         "askAgent": "Find the MCP server \"redis-mcp-server\" (commit bc15cdc) in Bridgekit catalog.json, verify its compatibility notes for my current agent, and install it if supported."
       },
       "tags": [

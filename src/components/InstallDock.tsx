@@ -1,6 +1,7 @@
 import { Check, Copy, ExternalLink, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { AgentTarget, InstallCommands } from '../types/catalog.ts';
+import { safeCursorDeeplink } from '../utils/security.ts';
 
 const AGENT_TABS: { id: AgentTarget; label: string }[] = [
   { id: 'antigravity', label: 'Antigravity' },
@@ -106,9 +107,9 @@ export function InstallDock({
           </span>
 
           <div className="flex shrink-0 items-center gap-1">
-            {activeTab === 'cursor' && installCommands.cursorDeeplink ? (
+            {activeTab === 'cursor' && safeCursorDeeplink(installCommands.cursorDeeplink) ? (
               <a
-                href={installCommands.cursorDeeplink}
+                href={safeCursorDeeplink(installCommands.cursorDeeplink)}
                 className="inline-flex min-h-[28px] items-center gap-1 rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-700 transition-colors hover:bg-sky-500/25 dark:text-sky-300"
                 title="Open 1-click Cursor MCP deeplink"
               >

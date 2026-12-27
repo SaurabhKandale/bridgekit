@@ -17,6 +17,7 @@ import type {
   PluginComponents,
   ToolCompatibilityStatus,
 } from '../types/catalog.ts';
+import { safeHttpUrl } from '../utils/security.ts';
 
 export function EntryKindBadge({ kind }: { kind: EntryKind }) {
   if (kind === 'skill') {
@@ -110,10 +111,11 @@ export function ToolStatusPill({
     </span>
   );
 
-  if (status === 'native' && nativeUrl) {
+  const safeNativeUrl = safeHttpUrl(nativeUrl);
+  if (status === 'native' && safeNativeUrl) {
     return (
       <a
-        href={nativeUrl}
+        href={safeNativeUrl}
         target="_blank"
         rel="noreferrer"
         className="block rounded transition-opacity hover:opacity-80"

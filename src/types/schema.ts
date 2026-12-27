@@ -4,11 +4,16 @@ export const entryKindSchema = z.enum(['plugin', 'skill', 'mcp-server']);
 
 export const nativeStatusValueSchema = z.enum(['official', 'missing']);
 
+const httpUrlSchema = z
+  .string()
+  .url()
+  .refine((u) => /^https?:\/\//i.test(u), 'URL must use http:// or https://');
+
 export const nativeStatusSchema = z.object({
   antigravity: nativeStatusValueSchema,
   cursor: nativeStatusValueSchema,
-  antigravityUrl: z.string().url().optional(),
-  cursorUrl: z.string().url().optional(),
+  antigravityUrl: httpUrlSchema.optional(),
+  cursorUrl: httpUrlSchema.optional(),
 });
 
 export const trustTierSchema = z.enum(['official', 'verified-vendor', 'community']);
@@ -116,7 +121,7 @@ export const catalogPluginSchema = z.object({
   prerequisites: z.array(z.string()),
   securityStatus: securityStatusSchema,
   license: z.string().min(1),
-  repositoryUrl: z.string().url(),
+  repositoryUrl: httpUrlSchema,
   sourceRepo: z.string().min(1),
   subdirectory: z.string().optional(),
   pinnedCommitSha: z.string().regex(/^[0-9a-f]{7,40}$/i),

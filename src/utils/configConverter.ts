@@ -1,4 +1,5 @@
 import type { AgentTarget } from '../types/catalog.ts';
+import { isSafeKey, safeHttpUrl, sanitizeIdentifier, shellQuote } from './security.ts';
 
 export interface ConverterFinding {
   severity: 'info' | 'warning' | 'error';
@@ -115,10 +116,12 @@ function analyzeHooksJson(parsed: Record<string, unknown>, rawText: string): Con
 
   // Transform nested hooks into an Antigravity-friendly structure
   const sourceHooks = (hasNestedHooks ? parsed.hooks : parsed) as Record<string, unknown>;
-  const convertedEvents: Record<string, unknown> = {};
+  const convertedEvents: Record<string, unknown> = Object.create(null) as Record<string, unknown>;
 
   for (const [eventKey, value] of Object.entries(sourceHooks)) {
+    if (!isSafeKey(eventKey)) continue;
     const camelKey = eventKey.charAt(0).toLowerCase() + eventKey.slice(1);
+    if (!isSafeKey(camelKey)) continue;
     if (Array.isArray(value)) {
       convertedEvents[camelKey] = value.map((item) => {
         if (typeof item !== 'object' || item === null) return item;
@@ -178,65 +181,88 @@ function analyzeMcpJson(parsed: Record<string, unknown>, rawText: string): Confi
   const findings: ConverterFinding[] = [];
   const envVarsSet = new Set<string>(extractEnvVarsFromText(rawText));
 
-  const antigravityServers: Record<string, Record<string, unknown>> = {};
-  const cursorServers: Record<string, Record<string, unknown>> = {};
+  const antigravityServers: Record<string, Record<string, unknown>> = Object.create(null) as Record<
+    string,
+    Record<string, unknown>
+  >;
+  const cursorServers: Record<string, Record<string, unknown>> = Object.create(null) as Record<
+    string,
+    Record<string, unknown>
+  >;
   const claudeCommands: string[] = [];
   const codexBlocks: string[] = [];
   let firstCursorDeeplink: string | undefined;
 
-  for (const [name, cfg] of entries) {
+  for (const [rawName, cfg] of entries) {
+    if (!isSafeKey(rawName)) continue;
+    const name = sanitizeIdentifier(rawName);
+
     if (cfg.env && typeof cfg.env === 'object') {
       for (const k of Object.keys(cfg.env)) {
-        envVarsSet.add(k);
+        if (isSafeKey(k)) envVarsSet.add(k);
       }
+    }
+
+    const validUrl = safeHttpUrl(cfg.url);
+    if (cfg.url && !validUrl) {
+      findings.push({
+        severity: 'error',
+        title: `Rejected unsafe URL on "${name}"`,
+        detail: 'Only http:// and https:// URLs are allowed for remote MCP servers.',
+      });
+      continue;
     }
 
     const rawType = (cfg.type ?? cfg.transport ?? '').toLowerCase();
     const isSse =
-      rawType === 'sse' || (typeof cfg.url === 'string' && /\/sse(\b|$|\?)/i.test(cfg.url));
-    const isRemoteHttp = !isSse && typeof cfg.url === 'string' && cfg.url.length > 0;
+      rawType === 'sse' || (typeof validUrl === 'string' && /\/sse(\b|$|\?)/i.test(validUrl));
+    const isRemoteHttp = !isSse && typeof validUrl === 'string' && validUrl.length > 0;
 
-    if (isSse && cfg.url) {
+    if (isSse && validUrl) {
       findings.push({
         severity: 'warning',
         title: `Older web connection (SSE) on "${name}"`,
         detail:
           'Server-Sent Events (SSE) works directly in Cursor, but Antigravity and Codex need the mcp-remote bridge.',
-        fix: `Wrapped automatically with "npx -y mcp-remote ${cfg.url}" for Antigravity and Codex.`,
+        fix: `Wrapped automatically with "npx -y mcp-remote ${validUrl}" for Antigravity and Codex.`,
       });
 
       antigravityServers[name] = {
         command: 'npx',
-        args: ['-y', 'mcp-remote', cfg.url],
+        args: ['-y', 'mcp-remote', validUrl],
         ...(cfg.env ? { env: cfg.env } : {}),
       };
       cursorServers[name] = {
-        url: cfg.url,
+        url: validUrl,
         ...(cfg.headers ? { headers: cfg.headers } : {}),
       };
-      claudeCommands.push(`claude mcp add --transport sse ${name} ${cfg.url}`);
+      claudeCommands.push(
+        `claude mcp add --transport sse ${shellQuote(name)} ${shellQuote(validUrl)}`,
+      );
       codexBlocks.push(
-        `[mcp_servers.${name}]\ncommand = "npx"\nargs = ["-y", "mcp-remote", "${cfg.url}"]`,
+        `[mcp_servers.${name}]\ncommand = "npx"\nargs = ["-y", "mcp-remote", ${JSON.stringify(validUrl)}]`,
       );
       if (!firstCursorDeeplink) {
         firstCursorDeeplink = buildCursorDeeplink(name, cursorServers[name]!);
       }
-    } else if (isRemoteHttp && cfg.url) {
+    } else if (isRemoteHttp && validUrl) {
       antigravityServers[name] = {
-        serverUrl: cfg.url,
+        serverUrl: validUrl,
         ...(cfg.headers ? { headers: cfg.headers } : {}),
       };
       cursorServers[name] = {
-        url: cfg.url,
+        url: validUrl,
         ...(cfg.headers ? { headers: cfg.headers } : {}),
       };
-      claudeCommands.push(`claude mcp add --transport http ${name} ${cfg.url}`);
-      codexBlocks.push(`[mcp_servers.${name}]\nurl = "${cfg.url}"`);
+      claudeCommands.push(
+        `claude mcp add --transport http ${shellQuote(name)} ${shellQuote(validUrl)}`,
+      );
+      codexBlocks.push(`[mcp_servers.${name}]\nurl = ${JSON.stringify(validUrl)}`);
       if (!firstCursorDeeplink) {
         firstCursorDeeplink = buildCursorDeeplink(name, cursorServers[name]!);
       }
     } else if (cfg.command) {
-      const args = Array.isArray(cfg.args) ? cfg.args : [];
+      const args = Array.isArray(cfg.args) ? cfg.args.map((a) => String(a)) : [];
       const cleanEntry: Record<string, unknown> = {
         command: cfg.command,
         args,
@@ -245,9 +271,9 @@ function analyzeMcpJson(parsed: Record<string, unknown>, rawText: string): Confi
       antigravityServers[name] = cleanEntry;
       cursorServers[name] = cleanEntry;
 
-      const joinedArgs = args.map((a) => (a.includes(' ') ? `"${a}"` : a)).join(' ');
+      const joinedArgs = args.map((a) => shellQuote(a)).join(' ');
       claudeCommands.push(
-        `claude mcp add ${name} -- ${cfg.command}${joinedArgs ? ` ${joinedArgs}` : ''}`,
+        `claude mcp add ${shellQuote(name)} -- ${shellQuote(cfg.command)}${joinedArgs ? ` ${joinedArgs}` : ''}`,
       );
       const tomlArgs = args.map((a) => JSON.stringify(a)).join(', ');
       codexBlocks.push(

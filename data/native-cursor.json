@@ -1,0 +1,46 @@
+{
+  "tool": "cursor",
+  "lastUpdated": "2026-12-26T00:00:00.000Z",
+  "plugins": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "aliases": ["github-official", "github-claude-plugin", "gh"],
+      "listingUrl": "https://cursor.directory/mcp/github",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://cursor.directory"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "aliases": ["linear-mcp", "linear-official"],
+      "listingUrl": "https://cursor.directory/mcp/linear",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://cursor.directory"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "aliases": ["supabase-mcp", "supabase-official"],
+      "listingUrl": "https://cursor.directory/mcp/supabase",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://cursor.directory"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "aliases": ["figma-mcp", "figma-dev-mode"],
+      "listingUrl": "https://cursor.directory/mcp/figma",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://cursor.directory"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "aliases": ["sentry-mcp", "sentry-issues"],
+      "listingUrl": "https://cursor.directory/mcp/sentry",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://cursor.directory"
+    }
+  ]
+}

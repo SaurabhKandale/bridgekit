@@ -1,0 +1,82 @@
+name: Submit a Plugin, Skill, or MCP Server
+description: Suggest a public Claude Code plugin, standalone SKILL.md skill, or MCP server repository to index in Bridgekit.
+title: "[Submit]: "
+labels: ["plugin-submission", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping map the plugin gap! Submissions must point to a public GitHub repository.
+        Plugins with proprietary licenses or Anthropic-hosted cloud OAuth will be listed as **upstream-only** (link-out only, never mirrored).
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Entry Type
+      description: Is this a full Claude plugin bundle, a standalone SKILL.md skill, or a standalone MCP server?
+      options:
+        - Plugin
+        - Skill
+        - MCP Server
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Plugin Name
+      description: Lowercase kebab-case identifier (e.g., postgres-readonly).
+      placeholder: postgres-readonly
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: GitHub URL
+      description: Direct link to the repository or monorepo subdirectory.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: SPDX license identifier from the repository.
+      options:
+        - MIT
+        - Apache-2.0
+        - BSD-3-Clause
+        - ISC
+        - MPL-2.0
+        - GPL-3.0
+        - Proprietary / Restrictive (Upstream-only)
+        - Missing / Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Developer Tools
+        - Databases & Data
+        - Cloud & DevOps
+        - Design & Frontend
+        - Productivity & Docs
+        - Testing & QA
+        - Security & Compliance
+        - AI & Research
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes (Optional)
+      description: Required environment variables, MCP transport (stdio / Streamable HTTP / SSE), or hooks notes.
+      placeholder: Requires DATABASE_URL; uses stdio MCP.
+    validations:
+      required: false

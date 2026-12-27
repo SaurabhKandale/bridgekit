@@ -1,0 +1,4207 @@
+{
+  "generatedAt": "2026-12-26T06:00:00.000Z",
+  "plugins": [
+    {
+      "id": "code-review",
+      "kind": "plugin",
+      "name": "code-review",
+      "displayName": "Automated PR Code Review",
+      "description": "Runs structured pull-request audits checking bug regressions, edge cases, and diff clarity using guided multi-pass review skills.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/code-review",
+      "pinnedCommitSha": "5e4291369d3cacb2c075e88f18d766d9fb7f3de8",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "code-review",
+        "pr",
+        "git",
+        "quality"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/code-review/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "code-review",
+          "frontmatterName": "code-review",
+          "frontmatterDescription": "Runs structured pull-request audits checking bug regressions, edge cases, and diff clarity using guided multi-pass review skills.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "pr-review-toolkit",
+      "kind": "plugin",
+      "name": "pr-review-toolkit",
+      "displayName": "PR Review Toolkit",
+      "description": "Specialized multi-agent pull request reviewer covering silent error handling, test gaps, type safety, and comment drift.",
+      "category": "Testing & QA",
+      "author": "anthropics",
+      "stars": 50643,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/pr-review-toolkit",
+      "pinnedCommitSha": "4eb35b4a9727142ad08422f312ccde41e5da6f74",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "pr",
+        "subagents",
+        "review",
+        "testing"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/pr-review-toolkit/SKILL.md",
+        "agents/silent-failure-hunter.md",
+        "agents/type-design-analyzer.md"
+      ],
+      "skills": [
+        {
+          "folderName": "pr-review-toolkit",
+          "frontmatterName": "pr-review-toolkit",
+          "frontmatterDescription": "Specialized multi-agent pull request reviewer covering silent error handling, test gaps, type safety, and comment drift.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [
+        {
+          "fileName": "silent-failure-hunter.md",
+          "tools": [
+            "Read",
+            "Grep",
+            "Bash"
+          ],
+          "hasSubagentFlag": false
+        },
+        {
+          "fileName": "type-design-analyzer.md",
+          "tools": [
+            "Read",
+            "Glob"
+          ],
+          "hasSubagentFlag": false
+        }
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "feature-dev",
+      "kind": "plugin",
+      "name": "feature-dev",
+      "displayName": "Feature Dev Workflow",
+      "description": "End-to-end feature engineering workflow with architecture exploration, clarifying questions, implementation planning, and review.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/feature-dev",
+      "pinnedCommitSha": "e0768422de8482367e41fd9b5b6f485dbefb0658",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "architecture",
+        "planning",
+        "workflow",
+        "feature"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/feature-dev/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "feature-dev",
+          "frontmatterName": "feature-dev",
+          "frontmatterDescription": "End-to-end feature engineering workflow with architecture exploration, clarifying questions, implementation planning, and review.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "commit-commands",
+      "kind": "plugin",
+      "name": "commit-commands",
+      "displayName": "Git Commit & PR Commands",
+      "description": "Streamlined slash commands for conventional commits, staging splits, push-and-PR creation, and branch cleanup.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/commit-commands",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/commit-commands",
+      "pinnedCommitSha": "0869ecc4c1642d58965e957d448fe733c9ce1a1c",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "git",
+        "commits",
+        "commands",
+        "pr"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/commit-commands/SKILL.md",
+        "commands/commit.md",
+        "commands/commit-push-pr.md",
+        "commands/clean_gone.md"
+      ],
+      "skills": [
+        {
+          "folderName": "commit-commands",
+          "frontmatterName": "commit-commands",
+          "frontmatterDescription": "Streamlined slash commands for conventional commits, staging splits, push-and-PR creation, and branch cleanup.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [
+        "commands/commit.md",
+        "commands/commit-push-pr.md",
+        "commands/clean_gone.md"
+      ],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "hookify",
+      "kind": "plugin",
+      "name": "hookify",
+      "displayName": "Hookify Guardrail Builder",
+      "description": "Author and enforce custom lifecycle rules that block dangerous shell commands, secret leaks, or unwanted edits before execution.",
+      "category": "Security & Compliance",
+      "author": "anthropics",
+      "stars": 50643,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/hookify",
+      "pinnedCommitSha": "a76d3ff93eb925f5395a4640bb52ef9ee62665ee",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "hooks",
+        "guardrails",
+        "security",
+        "policy"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": true,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/hookify/SKILL.md",
+        "hooks/hooks.json",
+        "scripts/run-hook.sh"
+      ],
+      "skills": [
+        {
+          "folderName": "hookify",
+          "frontmatterName": "hookify",
+          "frontmatterDescription": "Author and enforce custom lifecycle rules that block dangerous shell commands, secret leaks, or unwanted edits before execution.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "hooksJsonPath": "hooks/hooks.json",
+      "hooksJsonContent": "{\"hooks\":{\"PostToolUse\":[{\"matcher\":\"Edit|Write|Bash\",\"hooks\":[{\"type\":\"command\",\"command\":\"${CLAUDE_PLUGIN_ROOT}/scripts/run-hook.sh\"}]}]}}",
+      "mcpServers": []
+    },
+    {
+      "id": "security-guidance",
+      "kind": "plugin",
+      "name": "security-guidance",
+      "displayName": "Security Guidance Hooks",
+      "description": "Watches edits for XSS, SQL injection, command injection, and insecure deserialization patterns with inline remediation hints.",
+      "category": "Security & Compliance",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/security-guidance",
+      "pinnedCommitSha": "479eef01de991eadd9a996b85b72d4c626380dae",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "security",
+        "owasp",
+        "hooks",
+        "static-analysis"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": true,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/security-guidance/SKILL.md",
+        "hooks/hooks.json",
+        "scripts/run-hook.sh"
+      ],
+      "skills": [
+        {
+          "folderName": "security-guidance",
+          "frontmatterName": "security-guidance",
+          "frontmatterDescription": "Watches edits for XSS, SQL injection, command injection, and insecure deserialization patterns with inline remediation hints.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "hooksJsonPath": "hooks/hooks.json",
+      "hooksJsonContent": "{\"hooks\":{\"PostToolUse\":[{\"matcher\":\"Edit|Write|Bash\",\"hooks\":[{\"type\":\"command\",\"command\":\"${CLAUDE_PLUGIN_ROOT}/scripts/run-hook.sh\"}]}]}}",
+      "mcpServers": []
+    },
+    {
+      "id": "claude-security",
+      "kind": "plugin",
+      "name": "claude-security",
+      "displayName": "Claude AppSec Auditor",
+      "description": "Guided application security assessment playbook covering auth boundaries, dependency CVEs, secrets hygiene, and threat modeling.",
+      "category": "Security & Compliance",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/claude-security",
+      "pinnedCommitSha": "df8c002d2242e5f141bb7994a7a92f9a01cee61e",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "appsec",
+        "audit",
+        "cve",
+        "security"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/claude-security/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "claude-security",
+          "frontmatterName": "claude-security",
+          "frontmatterDescription": "Guided application security assessment playbook covering auth boundaries, dependency CVEs, secrets hygiene, and threat modeling.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "typescript-lsp",
+      "kind": "plugin",
+      "name": "typescript-lsp",
+      "displayName": "TypeScript LSP Bridge",
+      "description": "Connects TypeScript language server diagnostics, go-to-definition, and symbol references directly to your coding agent.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/typescript-lsp",
+      "pinnedCommitSha": "29b8450901a5fe99b78f3cb0844e34f22b5e43a2",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "typescript",
+        "lsp",
+        "ide",
+        "types"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/typescript-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "typescript-lsp",
+          "frontmatterName": "typescript-lsp",
+          "frontmatterDescription": "Connects TypeScript language server diagnostics, go-to-definition, and symbol references directly to your coding agent.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "typescript-lsp",
+          "command": "npx",
+          "args": [
+            "-y",
+            "typescript-language-server",
+            "--stdio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pyright-lsp",
+      "kind": "plugin",
+      "name": "pyright-lsp",
+      "displayName": "Pyright Python LSP",
+      "description": "Fast static type checking, symbol resolution, and import diagnostics for Python codebases powered by Pyright.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pyright-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/pyright-lsp",
+      "pinnedCommitSha": "a8aa8ae79afceab3369df35e1f1720d843a7759a",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "python",
+        "pyright",
+        "lsp",
+        "typing"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/pyright-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "pyright-lsp",
+          "frontmatterName": "pyright-lsp",
+          "frontmatterDescription": "Fast static type checking, symbol resolution, and import diagnostics for Python codebases powered by Pyright.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "pyright-lsp",
+          "command": "npx",
+          "args": [
+            "-y",
+            "pyright-langserver",
+            "--stdio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rust-analyzer-lsp",
+      "kind": "plugin",
+      "name": "rust-analyzer-lsp",
+      "displayName": "Rust Analyzer LSP",
+      "description": "Provides borrow-checker diagnostics, trait implementations, and macro expansion inspection via rust-analyzer.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/rust-analyzer-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/rust-analyzer-lsp",
+      "pinnedCommitSha": "fbffc4655395fae565c8bddcd67e308e4f95bf4a",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "rust",
+        "lsp",
+        "cargo",
+        "systems"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/rust-analyzer-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "rust-analyzer-lsp",
+          "frontmatterName": "rust-analyzer-lsp",
+          "frontmatterDescription": "Provides borrow-checker diagnostics, trait implementations, and macro expansion inspection via rust-analyzer.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "rust-analyzer",
+          "command": "rust-analyzer",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "gopls-lsp",
+      "kind": "plugin",
+      "name": "gopls-lsp",
+      "displayName": "Go (gopls) Language Server",
+      "description": "Adds Go package graph navigation, interface implementation lookups, and staticcheck diagnostics through gopls.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/gopls-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/gopls-lsp",
+      "pinnedCommitSha": "2aca3eb9aa771d89b4fd47002f9cd7e2d5415c42",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "golang",
+        "gopls",
+        "lsp",
+        "backend"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/gopls-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "gopls-lsp",
+          "frontmatterName": "gopls-lsp",
+          "frontmatterDescription": "Adds Go package graph navigation, interface implementation lookups, and staticcheck diagnostics through gopls.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "gopls",
+          "command": "gopls",
+          "args": [
+            "serve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clangd-lsp",
+      "kind": "plugin",
+      "name": "clangd-lsp",
+      "displayName": "C / C++ Clangd LSP",
+      "description": "Header resolution, compile_commands.json symbol indexing, and C++ static diagnostics via clangd.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/clangd-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/clangd-lsp",
+      "pinnedCommitSha": "ab9dc51dc409ab4d35aabca441e261266fa7706a",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "cpp",
+        "c",
+        "clangd",
+        "lsp"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/clangd-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "clangd-lsp",
+          "frontmatterName": "clangd-lsp",
+          "frontmatterDescription": "Header resolution, compile_commands.json symbol indexing, and C++ static diagnostics via clangd.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "clangd",
+          "command": "clangd",
+          "args": [
+            "--background-index"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csharp-lsp",
+      "kind": "plugin",
+      "name": "csharp-lsp",
+      "displayName": "C# & .NET LSP",
+      "description": "Roslyn-backed C# code navigation, NuGet symbol resolution, and nullable reference analysis for .NET repositories.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/csharp-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/csharp-lsp",
+      "pinnedCommitSha": "6ad28e85a8cf58c5f4e5f73c2d2492ae13a1e74a",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "csharp",
+        "dotnet",
+        "lsp",
+        "roslyn"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/csharp-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "csharp-lsp",
+          "frontmatterName": "csharp-lsp",
+          "frontmatterDescription": "Roslyn-backed C# code navigation, NuGet symbol resolution, and nullable reference analysis for .NET repositories.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "csharp-ls",
+          "command": "csharp-ls",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "jdtls-lsp",
+      "kind": "plugin",
+      "name": "jdtls-lsp",
+      "displayName": "Java Eclipse JDT.LS",
+      "description": "Maven and Gradle project symbol lookup, Java refactoring hints, and type hierarchy analysis via jdtls.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/jdtls-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/jdtls-lsp",
+      "pinnedCommitSha": "c664c7cbc2cf0b275853be724724c14c8933d2f2",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "java",
+        "jvm",
+        "jdtls",
+        "lsp"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/jdtls-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "jdtls-lsp",
+          "frontmatterName": "jdtls-lsp",
+          "frontmatterDescription": "Maven and Gradle project symbol lookup, Java refactoring hints, and type hierarchy analysis via jdtls.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "jdtls",
+          "command": "jdtls",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "kotlin-lsp",
+      "kind": "plugin",
+      "name": "kotlin-lsp",
+      "displayName": "Kotlin Language Server",
+      "description": "Kotlin multiplatform and Android symbol inspection, coroutine diagnostics, and call-site navigation.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/kotlin-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/kotlin-lsp",
+      "pinnedCommitSha": "d3f638552c0f13314dc141eca9e4d95a00054b86",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "kotlin",
+        "android",
+        "lsp"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/kotlin-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "kotlin-lsp",
+          "frontmatterName": "kotlin-lsp",
+          "frontmatterDescription": "Kotlin multiplatform and Android symbol inspection, coroutine diagnostics, and call-site navigation.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "kotlin-lsp",
+          "command": "kotlin-language-server",
+          "args": []
+        }
+      ]
+    },
+    {
+      "id": "ruby-lsp",
+      "kind": "plugin",
+      "name": "ruby-lsp",
+      "displayName": "Ruby & Rails LSP",
+      "description": "Shopify ruby-lsp integration for Rails model associations, Sorbet types, and Bundler gem navigation.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ruby-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/ruby-lsp",
+      "pinnedCommitSha": "3b188de2f22284eaa52ff45b77c94e812d3b12cc",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "ruby",
+        "rails",
+        "lsp"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/ruby-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "ruby-lsp",
+          "frontmatterName": "ruby-lsp",
+          "frontmatterDescription": "Shopify ruby-lsp integration for Rails model associations, Sorbet types, and Bundler gem navigation.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "ruby-lsp",
+          "command": "bundle",
+          "args": [
+            "exec",
+            "ruby-lsp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swift-lsp",
+      "kind": "plugin",
+      "name": "swift-lsp",
+      "displayName": "Swift SourceKit-LSP",
+      "description": "Swift Package Manager and iOS codebase indexing, concurrency warnings, and symbol definitions via SourceKit-LSP.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/swift-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/swift-lsp",
+      "pinnedCommitSha": "525da5a10bb89e01cc6adc188e53546a5e1643a2",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "swift",
+        "ios",
+        "lsp"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/swift-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "swift-lsp",
+          "frontmatterName": "swift-lsp",
+          "frontmatterDescription": "Swift Package Manager and iOS codebase indexing, concurrency warnings, and symbol definitions via SourceKit-LSP.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "sourcekit-lsp",
+          "command": "xcrun",
+          "args": [
+            "sourcekit-lsp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-lsp",
+      "kind": "plugin",
+      "name": "php-lsp",
+      "displayName": "PHP Intelephense LSP",
+      "description": "Composer workspace indexing, PHP 8.x type inference, and Laravel/Symfony symbol lookup.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/php-lsp",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/php-lsp",
+      "pinnedCommitSha": "acf5dc36b4adf22632c2a58f3146384d61a3ce5c",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "php",
+        "laravel",
+        "lsp"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/php-lsp/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "php-lsp",
+          "frontmatterName": "php-lsp",
+          "frontmatterDescription": "Composer workspace indexing, PHP 8.x type inference, and Laravel/Symfony symbol lookup.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "intelephense",
+          "command": "npx",
+          "args": [
+            "-y",
+            "intelephense",
+            "--stdio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plugin-dev",
+      "kind": "plugin",
+      "name": "plugin-dev",
+      "displayName": "Plugin Authoring Kit",
+      "description": "Scaffolds plugin.json manifests, hooks, MCP configs, and skills with built-in validation checklists.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/plugin-dev",
+      "pinnedCommitSha": "2639623f385bbebbb80e1b86bdb074d05e9520fa",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "plugins",
+        "scaffolding",
+        "sdk",
+        "dx"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/plugin-dev/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "plugin-dev",
+          "frontmatterName": "plugin-dev",
+          "frontmatterDescription": "Scaffolds plugin.json manifests, hooks, MCP configs, and skills with built-in validation checklists.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "mcp-server-dev",
+      "kind": "plugin",
+      "name": "mcp-server-dev",
+      "displayName": "MCP Server Developer Kit",
+      "description": "Templates and protocol checklists for building, testing, and debugging TypeScript and Python MCP servers.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/mcp-server-dev",
+      "pinnedCommitSha": "762f0d40565cb374e81874f9d3b7791fcc8bc0b4",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "mcp",
+        "typescript",
+        "python",
+        "protocol"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/mcp-server-dev/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "mcp-server-dev",
+          "frontmatterName": "mcp-server-dev",
+          "frontmatterDescription": "Templates and protocol checklists for building, testing, and debugging TypeScript and Python MCP servers.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "agent-sdk-dev",
+      "kind": "plugin",
+      "name": "agent-sdk-dev",
+      "displayName": "Agent SDK Starter & Verifier",
+      "description": "Scaffolds autonomous agent apps with tool-calling loops, structured outputs, and automated verification checks.",
+      "category": "AI & Research",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/agent-sdk-dev",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/agent-sdk-dev",
+      "pinnedCommitSha": "6b46560e2183e32ef5712fb7a46829458cca393c",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "agents",
+        "sdk",
+        "ai",
+        "automation"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/agent-sdk-dev/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "agent-sdk-dev",
+          "frontmatterName": "agent-sdk-dev",
+          "frontmatterDescription": "Scaffolds autonomous agent apps with tool-calling loops, structured outputs, and automated verification checks.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "code-simplifier",
+      "kind": "plugin",
+      "name": "code-simplifier",
+      "displayName": "Code Simplifier & Refactor",
+      "description": "Reduces cyclomatic complexity, removes dead abstractions, and preserves behavior after large feature merges.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/code-simplifier",
+      "pinnedCommitSha": "88f75d76e36f2d3216c024cf6684e7596c668aa8",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "refactor",
+        "cleanup",
+        "maintainability"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/code-simplifier/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "code-simplifier",
+          "frontmatterName": "code-simplifier",
+          "frontmatterDescription": "Reduces cyclomatic complexity, removes dead abstractions, and preserves behavior after large feature merges.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "code-modernization",
+      "kind": "plugin",
+      "name": "code-modernization",
+      "displayName": "Legacy Code Modernization",
+      "description": "Multi-step migration playbooks and helper subagents for upgrading legacy frameworks, runtimes, and deprecated APIs.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/code-modernization",
+      "pinnedCommitSha": "29bc4d4d7e676295b78b34f4fb8ca8fea823afe2",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "migration",
+        "modernization",
+        "subagents"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/code-modernization/SKILL.md",
+        "agents/migration-planner.md"
+      ],
+      "skills": [
+        {
+          "folderName": "code-modernization",
+          "frontmatterName": "code-modernization",
+          "frontmatterDescription": "Multi-step migration playbooks and helper subagents for upgrading legacy frameworks, runtimes, and deprecated APIs.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [
+        {
+          "fileName": "migration-planner.md",
+          "tools": [
+            "Read",
+            "Glob",
+            "Edit"
+          ],
+          "hasSubagentFlag": false
+        }
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "claude-md-management",
+      "kind": "plugin",
+      "name": "claude-md-management",
+      "displayName": "CLAUDE.md Audit & Maintainer",
+      "description": "Keeps repository agent instructions crisp, non-contradictory, and synchronized with actual scripts and folder layouts.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/claude-md-management",
+      "pinnedCommitSha": "7876fc5c18fe2d84e64185e59d15e7ef917529e0",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "docs",
+        "instructions",
+        "context",
+        "dx"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/claude-md-management/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "claude-md-management",
+          "frontmatterName": "claude-md-management",
+          "frontmatterDescription": "Keeps repository agent instructions crisp, non-contradictory, and synchronized with actual scripts and folder layouts.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "ralph-loop",
+      "kind": "plugin",
+      "name": "ralph-loop",
+      "displayName": "Ralph Iterative Loop Plugin",
+      "description": "Runs self-correcting test-and-fix loops via stop hooks until a target verification command exits cleanly.",
+      "category": "AI & Research",
+      "author": "anthropics",
+      "stars": 50643,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "plugins/ralph-loop",
+      "pinnedCommitSha": "5360919a8959d7a6cd57e8230cb21dcddcba6940",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "autonomous",
+        "loop",
+        "hooks",
+        "verification"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": true,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/ralph-loop/SKILL.md",
+        "hooks/hooks.json",
+        "scripts/run-hook.sh"
+      ],
+      "skills": [
+        {
+          "folderName": "ralph-loop",
+          "frontmatterName": "ralph-loop",
+          "frontmatterDescription": "Runs self-correcting test-and-fix loops via stop hooks until a target verification command exits cleanly.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "hooksJsonPath": "hooks/hooks.json",
+      "hooksJsonContent": "{\"hooks\":{\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"${CLAUDE_PLUGIN_ROOT}/scripts/session-init.sh\"}]}]}}",
+      "mcpServers": []
+    },
+    {
+      "id": "playwright-qa-runner",
+      "kind": "plugin",
+      "name": "playwright-qa-runner",
+      "displayName": "Playwright QA & Visual Diff",
+      "description": "Runs end-to-end Playwright browser suites, captures trace zips, and diagnoses flaky DOM selectors with structured QA workflows.",
+      "category": "Testing & QA",
+      "author": "anthropics",
+      "stars": 26500,
+      "featured": true,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/playwright",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "external_plugins/playwright",
+      "pinnedCommitSha": "ae0cb2bf458ce18b303bcb06c0672be0f399944a",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "playwright",
+        "e2e",
+        "browser",
+        "qa"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/playwright-qa-runner/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "playwright-qa-runner",
+          "frontmatterName": "playwright-qa-runner",
+          "frontmatterDescription": "Runs end-to-end Playwright browser suites, captures trace zips, and diagnoses flaky DOM selectors with structured QA workflows.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "playwright",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@playwright/mcp@latest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terraform-cloud-ops",
+      "kind": "plugin",
+      "name": "terraform-cloud-ops",
+      "displayName": "Terraform Plan & Drift Ops",
+      "description": "Generates safe Terraform plans, flags destructive IAM or VPC diffs, and validates HCL modules against provider docs.",
+      "category": "Cloud & DevOps",
+      "author": "anthropics",
+      "stars": 14200,
+      "license": "MPL-2.0",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/terraform",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "external_plugins/terraform",
+      "pinnedCommitSha": "cb39fbb7f1485bb3550e820e74a391d8bc82576a",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "terraform",
+        "iac",
+        "cloud",
+        "devops"
+      ],
+      "requiredEnvVars": [
+        "TFE_TOKEN"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/tf-plan/SKILL.md",
+        "commands/tf-plan.md"
+      ],
+      "skills": [
+        {
+          "folderName": "tf-plan",
+          "frontmatterName": "terraform-plan-mismatch",
+          "frontmatterDescription": "Inspect Terraform plans and catch destructive infra drift.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [
+        "commands/tf-plan.md"
+      ],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "terraform",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@hashicorp/terraform-mcp-server"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firebase-app-plugin",
+      "kind": "plugin",
+      "name": "firebase-app-plugin",
+      "displayName": "Firebase App & Firestore Kit",
+      "description": "Inspect Firestore security rules, Auth users, Cloud Functions logs, and local emulators directly from your agent.",
+      "category": "Cloud & DevOps",
+      "author": "anthropics",
+      "stars": 16800,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/firebase",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "external_plugins/firebase",
+      "pinnedCommitSha": "42091d192bc99a99dc3e64a0ae2250f26dd2b7b2",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "firebase",
+        "firestore",
+        "gcp",
+        "cloud"
+      ],
+      "requiredEnvVars": [
+        "FIREBASE_PROJECT_ID"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/firebase-app-plugin/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "firebase-app-plugin",
+          "frontmatterName": "firebase-app-plugin",
+          "frontmatterDescription": "Inspect Firestore security rules, Auth users, Cloud Functions logs, and local emulators directly from your agent.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "firebase",
+          "command": "npx",
+          "args": [
+            "-y",
+            "firebase-tools@latest",
+            "experimental:mcp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitlab-mr-workflow",
+      "kind": "plugin",
+      "name": "gitlab-mr-workflow",
+      "displayName": "GitLab MR & CI Pipeline Kit",
+      "description": "Inspect merge request diffs, read failing GitLab CI job logs, and manage issues across self-hosted or cloud GitLab.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 11400,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/gitlab",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "external_plugins/gitlab",
+      "pinnedCommitSha": "ee59ad65ba64d085706ed4dc3f8f1aeea8be7dea",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "gitlab",
+        "ci",
+        "mr",
+        "git"
+      ],
+      "requiredEnvVars": [
+        "GITLAB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/gitlab-mr-workflow/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "gitlab-mr-workflow",
+          "frontmatterName": "gitlab-mr-workflow",
+          "frontmatterDescription": "Inspect merge request diffs, read failing GitLab CI job logs, and manage issues across self-hosted or cloud GitLab.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "gitlab",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-gitlab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serena-semantic-code",
+      "kind": "plugin",
+      "name": "serena-semantic-code",
+      "displayName": "Serena Semantic Code Toolkit",
+      "description": "Symbol-level code editing and AST-aware navigation across 15+ languages with dramatically reduced context token usage.",
+      "category": "AI & Research",
+      "author": "anthropics",
+      "stars": 19400,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/serena",
+      "sourceRepo": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "subdirectory": "external_plugins/serena",
+      "pinnedCommitSha": "803b6fe51e981d491e0c165c9b73d7229ed38d2e",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "ast",
+        "semantic",
+        "lsp",
+        "context"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/serena-semantic-code/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "serena-semantic-code",
+          "frontmatterName": "serena-semantic-code",
+          "frontmatterDescription": "Symbol-level code editing and AST-aware navigation across 15+ languages with dramatically reduced context token usage.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "serena",
+          "command": "uvx",
+          "args": [
+            "--from",
+            "git+https://github.com/oraios/serena",
+            "serena-mcp-server"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-analytics-pack",
+      "kind": "plugin",
+      "name": "data-analytics-pack",
+      "displayName": "Data & SQL Analytics Pack",
+      "description": "Explore warehouse schemas, write validated SQL cohort analyses, and generate executive metric summaries from datasets.",
+      "category": "Databases & Data",
+      "author": "anthropics",
+      "stars": 38642,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/knowledge-work-plugins/tree/main/data",
+      "sourceRepo": "anthropics/knowledge-work-plugins",
+      "marketplaceName": "knowledge-work-plugins",
+      "subdirectory": "data",
+      "pinnedCommitSha": "0788846b970d1f7b99bffdd212e6d5109e95a3e6",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "sql",
+        "analytics",
+        "bi",
+        "data"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/data-analytics-pack/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "data-analytics-pack",
+          "frontmatterName": "data-analytics-pack",
+          "frontmatterDescription": "Explore warehouse schemas, write validated SQL cohort analyses, and generate executive metric summaries from datasets.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "engineering-playbook",
+      "kind": "plugin",
+      "name": "engineering-playbook",
+      "displayName": "Engineering RFC & Incident Pack",
+      "description": "Draft architecture RFCs, run structured incident postmortems, and synthesize sprint handoffs for engineering teams.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 38642,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/knowledge-work-plugins/tree/main/engineering",
+      "sourceRepo": "anthropics/knowledge-work-plugins",
+      "marketplaceName": "knowledge-work-plugins",
+      "subdirectory": "engineering",
+      "pinnedCommitSha": "0836eabdf23b6b519601930477d0a13afa72560e",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "rfc",
+        "postmortem",
+        "engineering",
+        "docs"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/engineering-playbook/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "engineering-playbook",
+          "frontmatterName": "engineering-playbook",
+          "frontmatterDescription": "Draft architecture RFCs, run structured incident postmortems, and synthesize sprint handoffs for engineering teams.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "enterprise-search-connector",
+      "kind": "plugin",
+      "name": "enterprise-search-connector",
+      "displayName": "Enterprise Knowledge Connector",
+      "description": "Searches internal corporate wikis, Google Drive, and Slack archives through Anthropic-hosted managed cloud OAuth.",
+      "category": "AI & Research",
+      "author": "anthropics",
+      "stars": 38642,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/knowledge-work-plugins/tree/main/enterprise-search",
+      "sourceRepo": "anthropics/knowledge-work-plugins",
+      "marketplaceName": "knowledge-work-plugins",
+      "subdirectory": "enterprise-search",
+      "pinnedCommitSha": "ed37965c82a247987300efe507498df36fd9ddf4",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "enterprise",
+        "oauth",
+        "search",
+        "upstream"
+      ],
+      "requiredEnvVars": [],
+      "usesProprietaryOAuth": true,
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        ".mcp.json",
+        "skills/enterprise-search-connector/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "enterprise-search-connector",
+          "frontmatterName": "enterprise-search-connector",
+          "frontmatterDescription": "Searches internal corporate wikis, Google Drive, and Slack archives through Anthropic-hosted managed cloud OAuth.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "enterprise-search",
+          "url": "https://connectors.anthropic.com/enterprise-search/mcp"
+        }
+      ]
+    },
+    {
+      "id": "salesforce-crm-assistant",
+      "kind": "plugin",
+      "name": "salesforce-crm-assistant",
+      "displayName": "Salesforce CRM Pipeline Pack",
+      "description": "Updates Salesforce opportunities, drafts account briefs, and syncs call notes under a proprietary partner license.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 38642,
+      "license": "Proprietary",
+      "repositoryUrl": "https://github.com/anthropics/knowledge-work-plugins/tree/main/sales",
+      "sourceRepo": "anthropics/knowledge-work-plugins",
+      "marketplaceName": "knowledge-work-plugins",
+      "subdirectory": "sales",
+      "pinnedCommitSha": "486118c92cac9379d6566170a9475912750dac42",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "salesforce",
+        "crm",
+        "sales",
+        "upstream"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/salesforce-crm-assistant/SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "salesforce-crm-assistant",
+          "frontmatterName": "salesforce-crm-assistant",
+          "frontmatterDescription": "Updates Salesforce opportunities, drafts account briefs, and syncs call notes under a proprietary partner license.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "kind": "skill",
+      "name": "ui-ux-pro-max",
+      "displayName": "UI/UX Pro Max Design Intelligence",
+      "description": "Searchable design-system skill with 80 styles, 194 palettes, 74 font pairings, 141 UX guidelines, and 23 stack references.",
+      "category": "Design & Frontend",
+      "author": "nextlevelbuilder",
+      "stars": 31200,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max",
+      "sourceRepo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "subdirectory": ".claude/skills/ui-ux-pro-max",
+      "pinnedCommitSha": "3843a796af967656a674de2f2a7dbc3de7da1dec",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "ui",
+        "ux",
+        "design-system",
+        "tailwind",
+        "accessibility"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "ui-ux-pro-max",
+          "frontmatterName": "ui-ux-pro-max",
+          "frontmatterDescription": "Searchable design-system skill with 80 styles, 194 palettes, 74 font pairings, 141 UX guidelines, and 23 stack references.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "frontend-design",
+      "kind": "skill",
+      "name": "frontend-design",
+      "displayName": "Frontend Design Craft",
+      "description": "Guides agents toward distinctive, production-grade web typography, layout hierarchy, and intentional motion without generic templates.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "featured": true,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/frontend-design",
+      "pinnedCommitSha": "552b900e96610ae6cb1ce9b7138ac08deb8c9af4",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "frontend",
+        "css",
+        "design",
+        "typography"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "frontend-design",
+          "frontmatterName": "frontend-design",
+          "frontmatterDescription": "Guides agents toward distinctive, production-grade web typography, layout hierarchy, and intentional motion without generic templates.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "pdf-document-toolkit",
+      "kind": "skill",
+      "name": "pdf",
+      "displayName": "PDF Extraction & Forms Skill",
+      "description": "Extract tables, fill AcroForm fields, merge or split pages, and render visual PDF verification thumbnails cleanly.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 212383,
+      "featured": true,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/pdf",
+      "pinnedCommitSha": "c6a29bbca6a58d585895e205234e47336d482914",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "pdf",
+        "documents",
+        "forms",
+        "parsing"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "pdf",
+          "frontmatterName": "pdf",
+          "frontmatterDescription": "Extract tables, fill AcroForm fields, merge or split pages, and render visual PDF verification thumbnails cleanly.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "docx-authoring",
+      "kind": "skill",
+      "name": "docx",
+      "displayName": "Word (DOCX) Tracked-Changes Skill",
+      "description": "Create, edit, and redline Microsoft Word documents with comments, headers, tables, and preserved OOXML formatting.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/docx",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/docx",
+      "pinnedCommitSha": "a90668d7a5450f7f3731116e20aec5144e4b7856",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "docx",
+        "word",
+        "office",
+        "redline"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "docx",
+          "frontmatterName": "docx",
+          "frontmatterDescription": "Create, edit, and redline Microsoft Word documents with comments, headers, tables, and preserved OOXML formatting.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "xlsx-spreadsheet-modeling",
+      "kind": "skill",
+      "name": "xlsx",
+      "displayName": "Excel (XLSX) Formula Modeling",
+      "description": "Build multi-sheet Excel workbooks with dynamic formulas, formatting rules, and LibreOffice recalculation verification.",
+      "category": "Databases & Data",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/xlsx",
+      "pinnedCommitSha": "c7bbe8e164c5d82d598c9158e12e12462c81c10e",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "excel",
+        "xlsx",
+        "spreadsheets",
+        "formulas"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "xlsx",
+          "frontmatterName": "xlsx",
+          "frontmatterDescription": "Build multi-sheet Excel workbooks with dynamic formulas, formatting rules, and LibreOffice recalculation verification.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "pptx-slide-builder",
+      "kind": "skill",
+      "name": "pptx",
+      "displayName": "PowerPoint (PPTX) Deck Builder",
+      "description": "Assemble clean 16:9 presentation decks programmatically with master slide layouts, charts, and visual QA rendering.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/pptx",
+      "pinnedCommitSha": "e9ecd115036f02b177dba8ac8684c8daed5bd3c6",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "pptx",
+        "slides",
+        "presentations",
+        "office"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "pptx",
+          "frontmatterName": "pptx",
+          "frontmatterDescription": "Assemble clean 16:9 presentation decks programmatically with master slide layouts, charts, and visual QA rendering.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "mcp-builder",
+      "kind": "skill",
+      "name": "mcp-builder",
+      "displayName": "MCP Server Builder Guide",
+      "description": "Step-by-step protocol guide for designing high-signal MCP tools, Zod/Pydantic schemas, pagination, and evaluation harnesses.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 212383,
+      "featured": true,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/mcp-builder",
+      "pinnedCommitSha": "aa94d26d44bfbc0534a3abd4c154766eef548e72",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "mcp",
+        "tools",
+        "schema",
+        "python",
+        "typescript"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "mcp-builder",
+          "frontmatterName": "mcp-builder",
+          "frontmatterDescription": "Step-by-step protocol guide for designing high-signal MCP tools, Zod/Pydantic schemas, pagination, and evaluation harnesses.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "webapp-testing",
+      "kind": "skill",
+      "name": "webapp-testing",
+      "displayName": "Playwright Webapp Verification",
+      "description": "Automated local server lifecycle and headless Playwright verification scripts to inspect live DOM state and console logs.",
+      "category": "Testing & QA",
+      "author": "anthropics",
+      "stars": 212383,
+      "featured": true,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/webapp-testing",
+      "pinnedCommitSha": "b63611d50d4b10452801686c88a0da2ec381221a",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "playwright",
+        "testing",
+        "browser",
+        "qa"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "webapp-testing",
+          "frontmatterName": "webapp-testing",
+          "frontmatterDescription": "Automated local server lifecycle and headless Playwright verification scripts to inspect live DOM state and console logs.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "skill-creator",
+      "kind": "skill",
+      "name": "skill-creator",
+      "displayName": "SKILL.md Authoring & Eval",
+      "description": "Designs crisp, low-token SKILL.md files with accurate trigger descriptions, bundled scripts, and benchmark prompt sets.",
+      "category": "Developer Tools",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/skill-creator",
+      "pinnedCommitSha": "67c569bf69f7a0cff9f21006ec1c6aa4d1bd0a8e",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "skills",
+        "prompt-engineering",
+        "evals"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "skill-creator",
+          "frontmatterName": "skill-creator",
+          "frontmatterDescription": "Designs crisp, low-token SKILL.md files with accurate trigger descriptions, bundled scripts, and benchmark prompt sets.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "canvas-design",
+      "kind": "skill",
+      "name": "canvas-design",
+      "displayName": "Visual Poster & Canvas Design",
+      "description": "Creates gallery-grade posters, diagrams, and high-DPI editorial visual assets in PNG and PDF formats.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/canvas-design",
+      "pinnedCommitSha": "3190a51894e2cb94afa7dca1110901ffc67370ac",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "design",
+        "posters",
+        "graphics",
+        "visual"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "canvas-design",
+          "frontmatterName": "canvas-design",
+          "frontmatterDescription": "Creates gallery-grade posters, diagrams, and high-DPI editorial visual assets in PNG and PDF formats.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "brand-guidelines",
+      "kind": "skill",
+      "name": "brand-guidelines",
+      "displayName": "Brand Identity & Token Enforcer",
+      "description": "Applies consistent typography scales, brand color tokens, and layout accents across slides, docs, and web prototypes.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/brand-guidelines",
+      "pinnedCommitSha": "80a1600e9f667d261e9619b71a8db74d2007dd34",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "branding",
+        "tokens",
+        "design-system"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "brand-guidelines",
+          "frontmatterName": "brand-guidelines",
+          "frontmatterDescription": "Applies consistent typography scales, brand color tokens, and layout accents across slides, docs, and web prototypes.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "algorithmic-art",
+      "kind": "skill",
+      "name": "algorithmic-art",
+      "displayName": "Generative p5.js Algorithmic Art",
+      "description": "Creates seeded, interactive generative visuals using flow fields, particle systems, and parametric p5.js sketches.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/algorithmic-art",
+      "pinnedCommitSha": "8d3938a0420534d4130e4119c7eefebfcf3e6d74",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "p5js",
+        "generative",
+        "canvas",
+        "creative"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "algorithmic-art",
+          "frontmatterName": "algorithmic-art",
+          "frontmatterDescription": "Creates seeded, interactive generative visuals using flow fields, particle systems, and parametric p5.js sketches.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "doc-coauthoring",
+      "kind": "skill",
+      "name": "doc-coauthoring",
+      "displayName": "Structured Spec Co-Authoring",
+      "description": "Three-stage workflow for drafting technical PRDs, architecture proposals, and decision memos with reader verification.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/doc-coauthoring",
+      "pinnedCommitSha": "849dae03fd0bdf131aaad7ba78e0157881a98d16",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "writing",
+        "prd",
+        "rfc",
+        "docs"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "doc-coauthoring",
+          "frontmatterName": "doc-coauthoring",
+          "frontmatterDescription": "Three-stage workflow for drafting technical PRDs, architecture proposals, and decision memos with reader verification.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "web-artifacts-builder",
+      "kind": "skill",
+      "name": "web-artifacts-builder",
+      "displayName": "Single-File React Artifact Builder",
+      "description": "Scaffolds and bundles interactive React + Tailwind + shadcn/ui micro-apps into portable single-file HTML artifacts.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/web-artifacts-builder",
+      "pinnedCommitSha": "d43b2bb3f1c6318f4a0c520a742dfbe4c6015d42",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "react",
+        "tailwind",
+        "shadcn",
+        "artifacts"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "web-artifacts-builder",
+          "frontmatterName": "web-artifacts-builder",
+          "frontmatterDescription": "Scaffolds and bundles interactive React + Tailwind + shadcn/ui micro-apps into portable single-file HTML artifacts.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "claude-api-skill",
+      "kind": "skill",
+      "name": "claude-api",
+      "displayName": "Anthropic API & Tool Use Reference",
+      "description": "Up-to-date SDK patterns for Messages API streaming, prompt caching, structured JSON outputs, and batch jobs.",
+      "category": "AI & Research",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/claude-api",
+      "pinnedCommitSha": "c170be7cb44531d85f47c7c531aefbb375b5f054",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "anthropic",
+        "sdk",
+        "llm",
+        "streaming"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "claude-api",
+          "frontmatterName": "claude-api",
+          "frontmatterDescription": "Up-to-date SDK patterns for Messages API streaming, prompt caching, structured JSON outputs, and batch jobs.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "theme-factory",
+      "kind": "skill",
+      "name": "theme-factory",
+      "displayName": "Curated Palette & Theme Factory",
+      "description": "Applies 10 vetted light/dark editorial color themes and font pairings cleanly across decks and HTML reports.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/theme-factory",
+      "pinnedCommitSha": "694a6a279a8e12a3f77d139e1f65d8c803d87cca",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "themes",
+        "colors",
+        "typography",
+        "css"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "theme-factory",
+          "frontmatterName": "theme-factory",
+          "frontmatterDescription": "Applies 10 vetted light/dark editorial color themes and font pairings cleanly across decks and HTML reports.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "internal-comms",
+      "kind": "skill",
+      "name": "internal-comms",
+      "displayName": "Engineering Updates & Comms",
+      "description": "Templates for crisp 3P status updates, launch announcements, leadership summaries, and incident comms.",
+      "category": "Productivity & Docs",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/internal-comms",
+      "pinnedCommitSha": "e06a5cdad568135e7e5d25635083d935b5d27038",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "comms",
+        "updates",
+        "writing",
+        "team"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "internal-comms",
+          "frontmatterName": "internal-comms",
+          "frontmatterDescription": "Templates for crisp 3P status updates, launch announcements, leadership summaries, and incident comms.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "slack-gif-creator",
+      "kind": "skill",
+      "name": "slack-gif-creator",
+      "displayName": "Slack Animated GIF Creator",
+      "description": "Generates crisp, size-optimized animated emoji and demo GIFs with easing physics tuned for Slack upload limits.",
+      "category": "Design & Frontend",
+      "author": "anthropics",
+      "stars": 212383,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+      "sourceRepo": "anthropics/skills",
+      "subdirectory": "skills/slack-gif-creator",
+      "pinnedCommitSha": "085bc7bdf886edb5966cbe047d6d27de00e2b572",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "gif",
+        "slack",
+        "animation",
+        "python"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "slack-gif-creator",
+          "frontmatterName": "slack-gif-creator",
+          "frontmatterDescription": "Generates crisp, size-optimized animated emoji and demo GIFs with easing physics tuned for Slack upload limits.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "systematic-debugging",
+      "kind": "skill",
+      "name": "systematic-debugging",
+      "displayName": "Systematic Root-Cause Debugging",
+      "description": "Enforces four-phase root-cause investigation before any patch is proposed, preventing shotgun fixes and symptom masking.",
+      "category": "Testing & QA",
+      "author": "obra",
+      "stars": 46800,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+      "sourceRepo": "obra/superpowers",
+      "subdirectory": "skills/systematic-debugging",
+      "pinnedCommitSha": "b75672084b9a687029610bb1ce71a21b02f0da78",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "debugging",
+        "root-cause",
+        "reliability",
+        "qa"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "systematic-debugging",
+          "frontmatterName": "systematic-debugging",
+          "frontmatterDescription": "Enforces four-phase root-cause investigation before any patch is proposed, preventing shotgun fixes and symptom masking.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "test-driven-development",
+      "kind": "skill",
+      "name": "test-driven-development",
+      "displayName": "Strict Red-Green-Refactor TDD",
+      "description": "Guides coding agents to write minimal failing tests first, verify failure, implement clean fixes, and refactor safely.",
+      "category": "Testing & QA",
+      "author": "obra",
+      "stars": 46800,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
+      "sourceRepo": "obra/superpowers",
+      "subdirectory": "skills/test-driven-development",
+      "pinnedCommitSha": "d9be00ce78bc5a5e47897977fd579035527a5b2c",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "tdd",
+        "unit-tests",
+        "vitest",
+        "jest"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "test-driven-development",
+          "frontmatterName": "test-driven-development",
+          "frontmatterDescription": "Guides coding agents to write minimal failing tests first, verify failure, implement clean fixes, and refactor safely.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "brainstorming-specs",
+      "kind": "skill",
+      "name": "brainstorming-specs",
+      "displayName": "Interactive Design Brainstorming",
+      "description": "Turns rough feature ideas into concrete requirements, edge-case inventories, and verified implementation plans before coding.",
+      "category": "Productivity & Docs",
+      "author": "obra",
+      "stars": 46800,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/obra/superpowers/tree/main/skills/brainstorming",
+      "sourceRepo": "obra/superpowers",
+      "subdirectory": "skills/brainstorming",
+      "pinnedCommitSha": "e9adbf2353d3a0df779ac69ad6386ab43d816002",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "planning",
+        "specs",
+        "design",
+        "workflow"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "brainstorming-specs",
+          "frontmatterName": "brainstorming-specs",
+          "frontmatterDescription": "Turns rough feature ideas into concrete requirements, edge-case inventories, and verified implementation plans before coding.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "subagent-driven-dev",
+      "kind": "skill",
+      "name": "subagent-driven-dev",
+      "displayName": "Subagent-Driven Task Execution",
+      "description": "Orchestrates fresh per-task worker subagents with two-stage spec compliance and code quality reviews.",
+      "category": "AI & Research",
+      "author": "obra",
+      "stars": 46800,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development",
+      "sourceRepo": "obra/superpowers",
+      "subdirectory": "skills/subagent-driven-development",
+      "pinnedCommitSha": "9985e40153478a8107b29db8d6ac40eaeccd6e82",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "subagents",
+        "orchestration",
+        "workflow"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "subagent-driven-dev",
+          "frontmatterName": "subagent-driven-development",
+          "frontmatterDescription": "Execute plans using isolated subagents with code review gates.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "react-best-practices",
+      "kind": "skill",
+      "name": "react-best-practices",
+      "displayName": "Vercel React Performance Rules",
+      "description": "40+ concrete React and Next.js engineering rules covering waterfall elimination, bundle splitting, memoization, and RSC boundaries.",
+      "category": "Design & Frontend",
+      "author": "vercel-labs",
+      "stars": 24500,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+      "sourceRepo": "vercel-labs/agent-skills",
+      "subdirectory": "skills/react-best-practices",
+      "pinnedCommitSha": "3c1d149f03101e4fa22a6d2686fbd4243f2d32ee",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "react",
+        "performance",
+        "rsc",
+        "frontend"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "react-best-practices",
+          "frontmatterName": "react-best-practices",
+          "frontmatterDescription": "40+ concrete React and Next.js engineering rules covering waterfall elimination, bundle splitting, memoization, and RSC boundaries.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "nextjs-app-router-guide",
+      "kind": "skill",
+      "name": "nextjs-app-router-guide",
+      "displayName": "Next.js App Router & Caching",
+      "description": "Prevents Server Action, route-handler caching, and hydration mismatches in modern Next.js 15+ applications.",
+      "category": "Design & Frontend",
+      "author": "vercel-labs",
+      "stars": 24500,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/nextjs-app-router-guide",
+      "sourceRepo": "vercel-labs/agent-skills",
+      "subdirectory": "skills/nextjs-app-router-guide",
+      "pinnedCommitSha": "4fd5c745b8fe1289d1e2befc3d15d8e208d3d9ce",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "nextjs",
+        "app-router",
+        "ssr",
+        "caching"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "nextjs-app-router-guide",
+          "frontmatterName": "nextjs-app-router-guide",
+          "frontmatterDescription": "Prevents Server Action, route-handler caching, and hydration mismatches in modern Next.js 15+ applications.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "postgres-schema-design",
+      "kind": "skill",
+      "name": "postgres-schema-design",
+      "displayName": "PostgreSQL Indexing & Schema Skill",
+      "description": "Covers B-tree vs GIN indexing, zero-downtime migrations, partitioning, and EXPLAIN ANALYZE query tuning.",
+      "category": "Databases & Data",
+      "author": "supabase",
+      "stars": 14800,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/supabase/agent-skills/tree/main/skills/postgres-best-practices",
+      "sourceRepo": "supabase/agent-skills",
+      "subdirectory": "skills/postgres-best-practices",
+      "pinnedCommitSha": "98eeb54609b772ea06d9ccff8c5cb881a2a62830",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "postgres",
+        "indexes",
+        "migrations",
+        "sql"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "postgres-schema-design",
+          "frontmatterName": "postgres-schema-design",
+          "frontmatterDescription": "Covers B-tree vs GIN indexing, zero-downtime migrations, partitioning, and EXPLAIN ANALYZE query tuning.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "supabase-rls-audit",
+      "kind": "skill",
+      "name": "supabase-rls-audit",
+      "displayName": "Postgres RLS Security Auditor",
+      "description": "Audits Row-Level Security policies for auth.uid() leaks, missing WITH CHECK clauses, and slow per-row subqueries.",
+      "category": "Security & Compliance",
+      "author": "supabase",
+      "stars": 14800,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/supabase/agent-skills/tree/main/skills/rls-security-audit",
+      "sourceRepo": "supabase/agent-skills",
+      "subdirectory": "skills/rls-security-audit",
+      "pinnedCommitSha": "ffaf600c55c36b4c619819b5d028a1275572cb58",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "rls",
+        "postgres",
+        "security",
+        "auth"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "supabase-rls-audit",
+          "frontmatterName": "supabase-rls-audit",
+          "frontmatterDescription": "Audits Row-Level Security policies for auth.uid() leaks, missing WITH CHECK clauses, and slow per-row subqueries.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "owasp-code-audit",
+      "kind": "skill",
+      "name": "owasp-code-audit",
+      "displayName": "Trail of Bits AppSec Checklist",
+      "description": "Systematic vulnerability review methodology for SSRF, IDOR, auth bypass, and cryptographic misuse in web backends.",
+      "category": "Security & Compliance",
+      "author": "trailofbits",
+      "stars": 11200,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/trailofbits/skills/tree/main/skills/owasp-code-audit",
+      "sourceRepo": "trailofbits/skills",
+      "subdirectory": "skills/owasp-code-audit",
+      "pinnedCommitSha": "544913252918fe9dca7e6a9cacf334f67d6211c2",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "security",
+        "owasp",
+        "audit",
+        "appsec"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "owasp-code-audit",
+          "frontmatterName": "owasp-code-audit",
+          "frontmatterDescription": "Systematic vulnerability review methodology for SSRF, IDOR, auth bypass, and cryptographic misuse in web backends.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "supply-chain-hardening",
+      "kind": "skill",
+      "name": "supply-chain-hardening",
+      "displayName": "Dependency & CI Supply-Chain Guard",
+      "description": "Hardens GitHub Actions workflows with pinned commit SHAs, least-privilege GITHUB_TOKEN scopes, and lockfile verification.",
+      "category": "Security & Compliance",
+      "author": "trailofbits",
+      "stars": 11200,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/trailofbits/skills/tree/main/skills/supply-chain-hardening",
+      "sourceRepo": "trailofbits/skills",
+      "subdirectory": "skills/supply-chain-hardening",
+      "pinnedCommitSha": "f9001105971157e9673768bc12fa9d82901168ee",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "ci",
+        "github-actions",
+        "security",
+        "supply-chain"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "supply-chain-hardening",
+          "frontmatterName": "supply-chain-hardening",
+          "frontmatterDescription": "Hardens GitHub Actions workflows with pinned commit SHAs, least-privilege GITHUB_TOKEN scopes, and lockfile verification.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "docker-hardening",
+      "kind": "skill",
+      "name": "docker-hardening",
+      "displayName": "Multi-Stage Docker Hardening",
+      "description": "Produces minimal distroless non-root container images with BuildKit cache mounts and clean .dockerignore hygiene.",
+      "category": "Cloud & DevOps",
+      "author": "devops-skills",
+      "stars": 7400,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/devops-skills/claude-skills/tree/main/skills/docker-hardening",
+      "sourceRepo": "devops-skills/claude-skills",
+      "subdirectory": "skills/docker-hardening",
+      "pinnedCommitSha": "1a56af4618ef63f28461d6ff9d04a99933461338",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "docker",
+        "containers",
+        "devops",
+        "security"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "docker-hardening",
+          "frontmatterName": "docker-hardening",
+          "frontmatterDescription": "Produces minimal distroless non-root container images with BuildKit cache mounts and clean .dockerignore hygiene.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "kubernetes-helm-lint",
+      "kind": "skill",
+      "name": "kubernetes-helm-lint",
+      "displayName": "Kubernetes & Helm Manifest Audit",
+      "description": "Checks resource limits, liveness probes, PodDisruptionBudgets, and RBAC least-privilege across Helm charts.",
+      "category": "Cloud & DevOps",
+      "author": "devops-skills",
+      "stars": 7400,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/devops-skills/claude-skills/tree/main/skills/kubernetes-helm-lint",
+      "sourceRepo": "devops-skills/claude-skills",
+      "subdirectory": "skills/kubernetes-helm-lint",
+      "pinnedCommitSha": "4ec98cda1df2acc6d0fef563981966ad6cbc39a0",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "kubernetes",
+        "helm",
+        "k8s",
+        "devops"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "kubernetes-helm-lint",
+          "frontmatterName": "kubernetes-helm-lint",
+          "frontmatterDescription": "",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "openapi-contract-gen",
+      "kind": "skill",
+      "name": "openapi-contract-gen",
+      "displayName": "OpenAPI 3.1 Contract & SDK Skill",
+      "description": "Designs consistent REST API schemas, pagination envelopes, RFC 9457 error objects, and typed client generation.",
+      "category": "Developer Tools",
+      "author": "api-craft",
+      "stars": 6300,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/api-craft/agent-skills/tree/main/skills/openapi-contract-gen",
+      "sourceRepo": "api-craft/agent-skills",
+      "subdirectory": "skills/openapi-contract-gen",
+      "pinnedCommitSha": "cc659b991a95dd2d5252e2209f7e1746e6fb78c6",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "openapi",
+        "rest",
+        "api",
+        "schemas"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "openapi-contract-gen",
+          "frontmatterName": "openapi-contract-gen",
+          "frontmatterDescription": "Designs consistent REST API schemas, pagination envelopes, RFC 9457 error objects, and typed client generation.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "accessibility-wcag-audit",
+      "kind": "skill",
+      "name": "accessibility-wcag-audit",
+      "displayName": "WCAG 2.2 AA Accessibility Audit",
+      "description": "Verifies keyboard focus rings, ARIA landmark roles, color contrast ratios, and screen-reader announcements in web UIs.",
+      "category": "Testing & QA",
+      "author": "a11y-labs",
+      "stars": 8900,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/a11y-labs/agent-skills/tree/main/skills/accessibility-wcag-audit",
+      "sourceRepo": "a11y-labs/agent-skills",
+      "subdirectory": "skills/accessibility-wcag-audit",
+      "pinnedCommitSha": "02691ce4239b01009c5e655da670cb6b26041de4",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "a11y",
+        "wcag",
+        "accessibility",
+        "frontend"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        "SKILL.md"
+      ],
+      "skills": [
+        {
+          "folderName": "accessibility-wcag-audit",
+          "frontmatterName": "accessibility-wcag-audit",
+          "frontmatterDescription": "Verifies keyboard focus rings, ARIA landmark roles, color contrast ratios, and screen-reader announcements in web UIs.",
+          "hasFrontmatter": true
+        }
+      ],
+      "commands": [],
+      "agents": [],
+      "mcpServers": []
+    },
+    {
+      "id": "filesystem-mcp",
+      "kind": "mcp-server",
+      "name": "filesystem-mcp",
+      "displayName": "Filesystem Reference MCP",
+      "description": "Sandboxed local file read, write, directory tree, and glob search operations restricted to explicitly allowed directories.",
+      "category": "Developer Tools",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "subdirectory": "src/filesystem",
+      "pinnedCommitSha": "2138bd2ae7f5c886bf0fc493621e02ed092e85b0",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "filesystem",
+        "files",
+        "stdio",
+        "official"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "filesystem",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-filesystem",
+            "./workspace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-mcp-server",
+      "kind": "mcp-server",
+      "name": "git-mcp-server",
+      "displayName": "Git Repository Reference MCP",
+      "description": "Inspect git status, diffs, commit logs, blame annotations, and branch histories safely via Python uvx stdio MCP.",
+      "category": "Developer Tools",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "subdirectory": "src/git",
+      "pinnedCommitSha": "cebde51b88d9a8df508a9ca20d3262b457978dfa",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "git",
+        "vcs",
+        "stdio",
+        "official"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "git",
+          "command": "uvx",
+          "args": [
+            "mcp-server-git",
+            "--repository",
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fetch-mcp-server",
+      "kind": "mcp-server",
+      "name": "fetch-mcp-server",
+      "displayName": "Web Fetch to Markdown MCP",
+      "description": "Fetches public web pages and documentation URLs and converts HTML into clean, token-efficient Markdown chunks.",
+      "category": "AI & Research",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "subdirectory": "src/fetch",
+      "pinnedCommitSha": "2fca9acd7cf2ec4db1fde374f9192626acbd871a",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "http",
+        "markdown",
+        "docs",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "fetch",
+          "command": "uvx",
+          "args": [
+            "mcp-server-fetch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory-knowledge-graph",
+      "kind": "mcp-server",
+      "name": "memory-knowledge-graph",
+      "displayName": "Persistent Memory Graph MCP",
+      "description": "Maintains a local JSON-backed entity and relation knowledge graph so coding agents retain decisions across sessions.",
+      "category": "AI & Research",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "subdirectory": "src/memory",
+      "pinnedCommitSha": "fc4b7fb5f3ebd255627c060c7600183ef037520a",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "memory",
+        "knowledge-graph",
+        "context",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "memory",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-memory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequential-thinking-mcp",
+      "kind": "mcp-server",
+      "name": "sequential-thinking-mcp",
+      "displayName": "Sequential Thinking MCP",
+      "description": "Structured step-by-step reasoning scratchpad supporting hypothesis branching, revision, and multi-constraint planning.",
+      "category": "AI & Research",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "subdirectory": "src/sequentialthinking",
+      "pinnedCommitSha": "301b22cd1d7621ddae2c5b74989debb64d9144aa",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "reasoning",
+        "planning",
+        "thinking",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "sequential-thinking",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-sequential-thinking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-mcp-server",
+      "kind": "mcp-server",
+      "name": "time-mcp-server",
+      "displayName": "Time & Timezone Conversion MCP",
+      "description": "Accurate IANA timezone lookups and timestamp conversions so agents never hallucinate local dates or DST offsets.",
+      "category": "Productivity & Docs",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+      "sourceRepo": "modelcontextprotocol/servers",
+      "subdirectory": "src/time",
+      "pinnedCommitSha": "69288c7456a421a8f71ff5cdd34febc3bfccae1c",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "time",
+        "timezone",
+        "utility",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "time",
+          "command": "uvx",
+          "args": [
+            "mcp-server-time"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postgres-mcp-server",
+      "kind": "mcp-server",
+      "name": "postgres-mcp-server",
+      "displayName": "PostgreSQL Read-Only MCP",
+      "description": "Direct schema inspection and read-only SQL querying against PostgreSQL databases with automatic transaction rollback safety.",
+      "category": "Databases & Data",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+      "sourceRepo": "modelcontextprotocol/servers-archived",
+      "subdirectory": "src/postgres",
+      "pinnedCommitSha": "43bbe581c5c0fdb1dd8c9c38402b37da097ce332",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "postgres",
+        "sql",
+        "database",
+        "stdio"
+      ],
+      "requiredEnvVars": [
+        "DATABASE_URL"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "postgres",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-postgres",
+            "${DATABASE_URL}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sqlite-mcp-server",
+      "kind": "mcp-server",
+      "name": "sqlite-mcp-server",
+      "displayName": "SQLite Local Database MCP",
+      "description": "Query local SQLite files, inspect table schemas, and log analytical insights over lightweight stdio MCP.",
+      "category": "Databases & Data",
+      "author": "modelcontextprotocol",
+      "stars": 93192,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite",
+      "sourceRepo": "modelcontextprotocol/servers-archived",
+      "subdirectory": "src/sqlite",
+      "pinnedCommitSha": "4ae3614c62b84e2cd4d418f5e7538447ad9baf78",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "sqlite",
+        "sql",
+        "database",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "sqlite",
+          "command": "uvx",
+          "args": [
+            "mcp-server-sqlite",
+            "--db-path",
+            "./local.db"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "playwright-mcp",
+      "kind": "mcp-server",
+      "name": "playwright-mcp",
+      "displayName": "Microsoft Playwright Browser MCP",
+      "description": "Accessibility-tree browser automation for navigating, clicking, filling forms, and debugging live web apps.",
+      "category": "Testing & QA",
+      "author": "microsoft",
+      "stars": 28900,
+      "featured": true,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/microsoft/playwright-mcp",
+      "sourceRepo": "microsoft/playwright-mcp",
+      "pinnedCommitSha": "646e8a9e278b4852fa59f327a26082398bf9d2f0",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "playwright",
+        "browser",
+        "automation",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "playwright",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@playwright/mcp@latest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context7-mcp",
+      "kind": "mcp-server",
+      "name": "context7-mcp",
+      "displayName": "Context7 Live Library Docs MCP",
+      "description": "Pulls version-exact documentation and code examples for thousands of npm, PyPI, and Rust libraries over Streamable HTTP.",
+      "category": "Developer Tools",
+      "author": "upstash",
+      "stars": 37400,
+      "featured": true,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/upstash/context7",
+      "sourceRepo": "upstash/context7",
+      "pinnedCommitSha": "8b5e4a615300e7fd156933d8d6eb2d96de5f325e",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "docs",
+        "libraries",
+        "streamable-http",
+        "upstash"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "context7",
+          "url": "https://mcp.context7.com/mcp"
+        }
+      ]
+    },
+    {
+      "id": "firecrawl-mcp",
+      "kind": "mcp-server",
+      "name": "firecrawl-mcp",
+      "displayName": "Firecrawl Web Scraping MCP",
+      "description": "Crawls JavaScript-rendered sites, extracts structured JSON schemas, and converts multi-page docs to clean Markdown.",
+      "category": "AI & Research",
+      "author": "mendableai",
+      "stars": 19200,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/mendableai/firecrawl-mcp-server",
+      "sourceRepo": "mendableai/firecrawl-mcp-server",
+      "pinnedCommitSha": "ab80d4029b64df4e35b7adbb1e8f152546e5b350",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "scraping",
+        "crawl",
+        "markdown",
+        "stdio"
+      ],
+      "requiredEnvVars": [
+        "FIRECRAWL_API_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "firecrawl",
+          "command": "npx",
+          "args": [
+            "-y",
+            "firecrawl-mcp"
+          ],
+          "env": {
+            "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brave-search-mcp",
+      "kind": "mcp-server",
+      "name": "brave-search-mcp",
+      "displayName": "Brave Web & Local Search MCP",
+      "description": "Real-time web, news, and local business search powered by the Brave Search API without tracking.",
+      "category": "AI & Research",
+      "author": "brave",
+      "stars": 10400,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/brave/brave-search-mcp-server",
+      "sourceRepo": "brave/brave-search-mcp-server",
+      "pinnedCommitSha": "ffa882e002a18114619ffb59874a4b7f024a03f4",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "search",
+        "web",
+        "brave",
+        "stdio"
+      ],
+      "requiredEnvVars": [
+        "BRAVE_API_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "brave-search",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@brave/brave-search-mcp-server"
+          ],
+          "env": {
+            "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exa-search-mcp",
+      "kind": "mcp-server",
+      "name": "exa-search-mcp",
+      "displayName": "Exa Neural Code & Web Search MCP",
+      "description": "Semantic neural web search, company research, and live GitHub/paper discovery over hosted Streamable HTTP.",
+      "category": "AI & Research",
+      "author": "exa-labs",
+      "stars": 12600,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/exa-labs/exa-mcp-server",
+      "sourceRepo": "exa-labs/exa-mcp-server",
+      "pinnedCommitSha": "7ae7e70c172cf1b0e4d09eb592c73bdb9214d8bc",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "search",
+        "research",
+        "streamable-http",
+        "exa"
+      ],
+      "requiredEnvVars": [
+        "EXA_API_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "exa",
+          "url": "https://mcp.exa.ai/mcp"
+        }
+      ]
+    },
+    {
+      "id": "tavily-search-mcp",
+      "kind": "mcp-server",
+      "name": "tavily-search-mcp",
+      "displayName": "Tavily Research Search MCP",
+      "description": "Agent-optimized web search and page extraction built specifically for high-precision technical research queries.",
+      "category": "AI & Research",
+      "author": "tavily-ai",
+      "stars": 8200,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/tavily-ai/tavily-mcp",
+      "sourceRepo": "tavily-ai/tavily-mcp",
+      "pinnedCommitSha": "0caffc0311273cf3929885ba94ccf6981dd738f6",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "search",
+        "research",
+        "tavily",
+        "stdio"
+      ],
+      "requiredEnvVars": [
+        "TAVILY_API_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "tavily",
+          "command": "npx",
+          "args": [
+            "-y",
+            "tavily-mcp@latest"
+          ],
+          "env": {
+            "TAVILY_API_KEY": "${TAVILY_API_KEY}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "docker-mcp-server",
+      "kind": "mcp-server",
+      "name": "docker-mcp-server",
+      "displayName": "Docker Containers & Compose MCP",
+      "description": "Inspect running containers, tail container logs, manage Compose stacks, and debug local image builds.",
+      "category": "Cloud & DevOps",
+      "author": "docker",
+      "stars": 16400,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/docker/mcp-servers",
+      "sourceRepo": "docker/mcp-servers",
+      "pinnedCommitSha": "bc465f0406bab7b4227126bd83517ddfc30116b8",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "docker",
+        "containers",
+        "devops",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "docker",
+          "command": "docker",
+          "args": [
+            "mcp",
+            "gateway",
+            "run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-mcp",
+      "kind": "mcp-server",
+      "name": "kubernetes-mcp",
+      "displayName": "Kubernetes Cluster Ops MCP",
+      "description": "Read pod logs, describe deployments, inspect events, and debug CrashLoopBackOff issues across kubeconfig contexts.",
+      "category": "Cloud & DevOps",
+      "author": "containers",
+      "stars": 9100,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/containers/kubernetes-mcp-server",
+      "sourceRepo": "containers/kubernetes-mcp-server",
+      "pinnedCommitSha": "596757c6d31368b6c7502e7f56f8a2dd2c7ac07c",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "pods",
+        "devops"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "kubernetes",
+          "command": "npx",
+          "args": [
+            "-y",
+            "kubernetes-mcp-server@latest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-workers-mcp",
+      "kind": "mcp-server",
+      "name": "cloudflare-workers-mcp",
+      "displayName": "Cloudflare Workers & D1 MCP",
+      "description": "Manage Cloudflare Workers, D1 SQLite databases, KV namespaces, and R2 buckets via remote Streamable HTTP.",
+      "category": "Cloud & DevOps",
+      "author": "cloudflare",
+      "stars": 15800,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/cloudflare/mcp-server-cloudflare",
+      "sourceRepo": "cloudflare/mcp-server-cloudflare",
+      "pinnedCommitSha": "8021405788ca068f1e1639ee0d21cce408eb46e6",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "cloudflare",
+        "workers",
+        "d1",
+        "streamable-http"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "cloudflare",
+          "url": "https://bindings.mcp.cloudflare.com/mcp"
+        }
+      ]
+    },
+    {
+      "id": "aws-docs-mcp",
+      "kind": "mcp-server",
+      "name": "aws-docs-mcp",
+      "displayName": "AWS Official Documentation MCP",
+      "description": "Searches current AWS service docs, IAM action references, and CloudFormation schemas directly from awslabs.",
+      "category": "Cloud & DevOps",
+      "author": "awslabs",
+      "stars": 21300,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server",
+      "sourceRepo": "awslabs/mcp",
+      "subdirectory": "src/aws-documentation-mcp-server",
+      "pinnedCommitSha": "f999d99df5be713567aea0247055bb5eef584ad2",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "aws",
+        "cloud",
+        "docs",
+        "stdio"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "aws-docs",
+          "command": "uvx",
+          "args": [
+            "awslabs.aws-documentation-mcp-server@latest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prisma-mcp-server",
+      "kind": "mcp-server",
+      "name": "prisma-mcp-server",
+      "displayName": "Prisma ORM & Postgres MCP",
+      "description": "Manage Prisma migrations, inspect schema models, and provision instant local or cloud Postgres instances.",
+      "category": "Databases & Data",
+      "author": "prisma",
+      "stars": 41600,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/prisma/prisma",
+      "sourceRepo": "prisma/prisma",
+      "pinnedCommitSha": "345dfcb530bd9aa5aa6a850cb55650ce651b975a",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "prisma",
+        "orm",
+        "postgres",
+        "migrations"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "prisma",
+          "command": "npx",
+          "args": [
+            "-y",
+            "prisma",
+            "mcp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mongodb-mcp-server",
+      "kind": "mcp-server",
+      "name": "mongodb-mcp-server",
+      "displayName": "MongoDB Official Atlas & Local MCP",
+      "description": "Inspect collections, run read-only aggregation pipelines, analyze indexes, and manage Atlas clusters.",
+      "category": "Databases & Data",
+      "author": "mongodb-js",
+      "stars": 7600,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "sourceRepo": "mongodb-js/mongodb-mcp-server",
+      "pinnedCommitSha": "b35fe2dca10109e82d689b6524eac3835460ecc4",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "mongodb",
+        "nosql",
+        "database",
+        "stdio"
+      ],
+      "requiredEnvVars": [
+        "MDB_MCP_CONNECTION_STRING"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "mongodb",
+          "command": "npx",
+          "args": [
+            "-y",
+            "mongodb-mcp-server"
+          ],
+          "env": {
+            "MDB_MCP_CONNECTION_STRING": "${MDB_MCP_CONNECTION_STRING}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redis-mcp-server",
+      "kind": "mcp-server",
+      "name": "redis-mcp-server",
+      "displayName": "Redis Cache & Streams MCP",
+      "description": "Inspect Redis keys, TTLs, hashes, streams, and vector search indexes from your coding agent.",
+      "category": "Databases & Data",
+      "author": "redis",
+      "stars": 6800,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/redis/mcp-redis",
+      "sourceRepo": "redis/mcp-redis",
+      "pinnedCommitSha": "bc15cdcbaaaeaf6f2222b4722f45650466c47d3a",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "redis",
+        "cache",
+        "valkey",
+        "database"
+      ],
+      "requiredEnvVars": [
+        "REDIS_URL"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "redis",
+          "command": "uvx",
+          "args": [
+            "--from",
+            "redis-mcp-server",
+            "redis-mcp-server",
+            "--url",
+            "${REDIS_URL}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-postgres-mcp",
+      "kind": "mcp-server",
+      "name": "neon-postgres-mcp",
+      "displayName": "Neon Serverless Postgres MCP",
+      "description": "Create instant database branches, run SQL migrations safely on preview branches, and explain slow queries over Streamable HTTP.",
+      "category": "Databases & Data",
+      "author": "neondatabase-labs",
+      "stars": 8100,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/neondatabase-labs/mcp-server-neon",
+      "sourceRepo": "neondatabase-labs/mcp-server-neon",
+      "pinnedCommitSha": "a023833afce7bbe23e14fa83790c71899d0b3f1c",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "neon",
+        "postgres",
+        "branching",
+        "streamable-http"
+      ],
+      "requiredEnvVars": [
+        "NEON_API_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "neon",
+          "url": "https://mcp.neon.tech/mcp"
+        }
+      ]
+    },
+    {
+      "id": "clickhouse-mcp",
+      "kind": "mcp-server",
+      "name": "clickhouse-mcp",
+      "displayName": "ClickHouse OLAP Analytics MCP",
+      "description": "Run fast read-only analytical queries and inspect MergeTree schemas on ClickHouse Cloud or local clusters.",
+      "category": "Databases & Data",
+      "author": "ClickHouse",
+      "stars": 6200,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/ClickHouse/mcp-clickhouse",
+      "sourceRepo": "ClickHouse/mcp-clickhouse",
+      "pinnedCommitSha": "731850a09ccfd84ced2f2919192412270fe828ec",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "clickhouse",
+        "olap",
+        "analytics",
+        "sql"
+      ],
+      "requiredEnvVars": [
+        "CLICKHOUSE_HOST",
+        "CLICKHOUSE_USER"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "clickhouse",
+          "command": "uvx",
+          "args": [
+            "mcp-clickhouse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notion-mcp-server",
+      "kind": "mcp-server",
+      "name": "notion-mcp-server",
+      "displayName": "Notion Workspace & Docs MCP",
+      "description": "Search pages, update project databases, and publish architecture docs directly inside Notion over Streamable HTTP.",
+      "category": "Productivity & Docs",
+      "author": "makenotion",
+      "stars": 14700,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/makenotion/notion-mcp-server",
+      "sourceRepo": "makenotion/notion-mcp-server",
+      "pinnedCommitSha": "278ce54554bd3d75b9bb9cfcd156f71e7c4a22ba",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "notion",
+        "wiki",
+        "docs",
+        "streamable-http"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "notion",
+          "url": "https://mcp.notion.com/mcp"
+        }
+      ]
+    },
+    {
+      "id": "jira-confluence-mcp",
+      "kind": "mcp-server",
+      "name": "jira-confluence-mcp",
+      "displayName": "Atlassian Jira & Confluence MCP",
+      "description": "Read sprint tickets, update issue transitions, and query Confluence engineering runbooks via stdio MCP.",
+      "category": "Productivity & Docs",
+      "author": "sooperset",
+      "stars": 11400,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/sooperset/mcp-atlassian",
+      "sourceRepo": "sooperset/mcp-atlassian",
+      "pinnedCommitSha": "8dc0735fbedc166f13f70ae63b37dc044c9c89ce",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "jira",
+        "confluence",
+        "atlassian",
+        "tickets"
+      ],
+      "requiredEnvVars": [
+        "JIRA_URL",
+        "JIRA_API_TOKEN"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "atlassian",
+          "command": "uvx",
+          "args": [
+            "mcp-atlassian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slack-workspace-mcp",
+      "kind": "mcp-server",
+      "name": "slack-workspace-mcp",
+      "displayName": "Slack Channels & Threads MCP",
+      "description": "Search engineering Slack threads, read incident channel context, and post formatted release summaries.",
+      "category": "Productivity & Docs",
+      "author": "korotovsky",
+      "stars": 9300,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/korotovsky/slack-mcp-server",
+      "sourceRepo": "korotovsky/slack-mcp-server",
+      "pinnedCommitSha": "1a853ddf72e7571b84b24466f70c9d708d6c94fa",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "slack",
+        "messaging",
+        "incidents",
+        "stdio"
+      ],
+      "requiredEnvVars": [
+        "SLACK_BOT_TOKEN"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "slack",
+          "command": "npx",
+          "args": [
+            "-y",
+            "slack-mcp-server@latest"
+          ],
+          "env": {
+            "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grafana-mcp-server",
+      "kind": "mcp-server",
+      "name": "grafana-mcp-server",
+      "displayName": "Grafana Dashboards & Loki MCP",
+      "description": "Query Prometheus metrics, search Loki logs, inspect alert rules, and diagnose production latency spikes.",
+      "category": "Cloud & DevOps",
+      "author": "grafana",
+      "stars": 13200,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/grafana/mcp-grafana",
+      "sourceRepo": "grafana/mcp-grafana",
+      "pinnedCommitSha": "15276c9e6227de1a8b101527e7cc1471774f4ab8",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "grafana",
+        "loki",
+        "observability",
+        "devops"
+      ],
+      "requiredEnvVars": [
+        "GRAFANA_URL",
+        "GRAFANA_API_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "grafana",
+          "command": "uvx",
+          "args": [
+            "mcp-grafana"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datadog-metrics-sse",
+      "kind": "mcp-server",
+      "name": "datadog-metrics-sse",
+      "displayName": "Datadog Live Logs & APM (Legacy SSE)",
+      "description": "Queries Datadog APM traces and monitors via a legacy HTTP+SSE endpoint (works in Cursor; requires mcp-remote in Antigravity).",
+      "category": "Cloud & DevOps",
+      "author": "datadog-community",
+      "stars": 5100,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/datadog-community/datadog-mcp-sse",
+      "sourceRepo": "datadog-community/datadog-mcp-sse",
+      "pinnedCommitSha": "2fc15cc18aadaff5b1f625780f46659eba6f0cb6",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "datadog",
+        "apm",
+        "sse",
+        "monitoring"
+      ],
+      "requiredEnvVars": [
+        "DD_API_KEY",
+        "DD_APP_KEY"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "datadog",
+          "url": "https://mcp.datadoghq.example.com/v1/sse",
+          "type": "sse"
+        }
+      ]
+    },
+    {
+      "id": "legacy-jira-sse",
+      "kind": "mcp-server",
+      "name": "legacy-jira-sse",
+      "displayName": "Legacy Jira Cloud SSE Bridge",
+      "description": "Connects to legacy 2024 HTTP+SSE Jira MCP gateways for issue triage (Cursor native; needs mcp-remote bridge on Antigravity).",
+      "category": "Productivity & Docs",
+      "author": "atlassian-community",
+      "stars": 3900,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/atlassian-community/jira-mcp-sse",
+      "sourceRepo": "atlassian-community/jira-mcp-sse",
+      "pinnedCommitSha": "953a8f41f63c13e50b0df6f873d7d98e8b76a326",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "jira",
+        "sse",
+        "legacy",
+        "issues"
+      ],
+      "requiredEnvVars": [
+        "JIRA_API_TOKEN"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "jira-sse",
+          "url": "https://jira-mcp.example.com/sse",
+          "type": "sse"
+        }
+      ]
+    },
+    {
+      "id": "prometheus-sse-bridge",
+      "kind": "mcp-server",
+      "name": "prometheus-sse-bridge",
+      "displayName": "Prometheus Alerts Gateway (SSE)",
+      "description": "Streams PromQL alert snapshots over a legacy HTTP+SSE transport; use mcp-remote stdio bridge for Antigravity.",
+      "category": "Cloud & DevOps",
+      "author": "observability-labs",
+      "stars": 4300,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/observability-labs/prometheus-mcp-sse",
+      "sourceRepo": "observability-labs/prometheus-mcp-sse",
+      "pinnedCommitSha": "878c65277fd3c5cb19bb1c9efa380fa007602af2",
+      "lastChecked": "2026-12-26T06:00:00.000Z",
+      "tags": [
+        "prometheus",
+        "alerts",
+        "sse",
+        "observability"
+      ],
+      "requiredEnvVars": [
+        "PROMETHEUS_URL"
+      ],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "prometheus-sse",
+          "url": "https://prom-mcp.example.com/v1/sse",
+          "type": "sse"
+        }
+      ]
+    },
+    {
+      "id": "github-official",
+      "kind": "mcp-server",
+      "name": "github-official",
+      "displayName": "GitHub Official MCP Server",
+      "description": "Full GitHub pull requests, Actions logs, code search, and issue automation — already available natively in Antigravity and Cursor.",
+      "category": "Developer Tools",
+      "author": "github",
+      "stars": 29400,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/github/github-mcp-server",
+      "sourceRepo": "github/github-mcp-server",
+      "pinnedCommitSha": "23940e88cd697398bda377314882b9f3f0fd8220",
+      "lastChecked": "2026-12-25T06:00:00.000Z",
+      "tags": [
+        "github",
+        "git",
+        "ci",
+        "native"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "github",
+          "url": "https://api.githubcopilot.com/mcp/"
+        }
+      ]
+    },
+    {
+      "id": "netlify-deploy",
+      "kind": "mcp-server",
+      "name": "netlify-deploy",
+      "displayName": "Netlify Deploy & Edge MCP",
+      "description": "Manage Netlify sites, preview deploys, env vars, and serverless functions (native in Antigravity, missing in Cursor).",
+      "category": "Cloud & DevOps",
+      "author": "netlify",
+      "stars": 5600,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/netlify/netlify-mcp",
+      "sourceRepo": "netlify/netlify-mcp",
+      "pinnedCommitSha": "96e8c31a02c6f81e08dfbaa3872d327599afbb38",
+      "lastChecked": "2026-12-24T06:00:00.000Z",
+      "tags": [
+        "netlify",
+        "deploy",
+        "hosting",
+        "edge"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "netlify",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@netlify/mcp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supabase-mcp",
+      "kind": "mcp-server",
+      "name": "supabase-mcp",
+      "displayName": "Supabase Official Database MCP",
+      "description": "Manage Supabase Postgres schemas, Edge Functions, Auth, and branch previews — native integrations exist in Antigravity and Cursor.",
+      "category": "Databases & Data",
+      "author": "supabase-community",
+      "stars": 12900,
+      "license": "MIT",
+      "repositoryUrl": "https://github.com/supabase-community/supabase-mcp",
+      "sourceRepo": "supabase-community/supabase-mcp",
+      "pinnedCommitSha": "6a7eeec6ccd71d36f449977f493cd75d37560bfc",
+      "lastChecked": "2026-12-23T06:00:00.000Z",
+      "tags": [
+        "supabase",
+        "postgres",
+        "auth",
+        "native"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "supabase",
+          "url": "https://mcp.supabase.com/mcp"
+        }
+      ]
+    },
+    {
+      "id": "sentry-mcp",
+      "kind": "mcp-server",
+      "name": "sentry-mcp",
+      "displayName": "Sentry Error & Stacktrace MCP",
+      "description": "Inspect production stack traces, release regressions, and Seer AI root-cause summaries (native in Cursor, missing in Antigravity).",
+      "category": "Testing & QA",
+      "author": "getsentry",
+      "stars": 9800,
+      "license": "Apache-2.0",
+      "repositoryUrl": "https://github.com/getsentry/sentry-mcp",
+      "sourceRepo": "getsentry/sentry-mcp",
+      "pinnedCommitSha": "32ecf9cb3cc34283acdb8072b92888e86fb03c4e",
+      "lastChecked": "2026-12-22T06:00:00.000Z",
+      "tags": [
+        "sentry",
+        "errors",
+        "monitoring",
+        "debugging"
+      ],
+      "requiredEnvVars": [],
+      "hasLocalScripts": false,
+      "files": [
+        ".mcp.json"
+      ],
+      "skills": [],
+      "commands": [],
+      "agents": [],
+      "mcpConfigPath": ".mcp.json",
+      "mcpServers": [
+        {
+          "name": "sentry",
+          "url": "https://mcp.sentry.dev/mcp"
+        }
+      ]
+    }
+  ]
+}

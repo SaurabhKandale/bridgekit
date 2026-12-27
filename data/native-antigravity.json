@@ -1,0 +1,54 @@
+{
+  "tool": "antigravity",
+  "lastUpdated": "2026-12-26T00:00:00.000Z",
+  "plugins": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "aliases": ["github-official", "github-claude-plugin", "gh"],
+      "listingUrl": "https://antigravity.google/marketplace/github",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://antigravity.google/marketplace"
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "aliases": ["netlify-deploy", "netlify-plugin"],
+      "listingUrl": "https://antigravity.google/marketplace/netlify",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://antigravity.google/marketplace"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "aliases": ["supabase-mcp", "supabase-official"],
+      "listingUrl": "https://antigravity.google/marketplace/supabase",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://antigravity.google/marketplace"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "aliases": ["linear-mcp", "linear-official"],
+      "listingUrl": "https://antigravity.google/marketplace/linear",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://antigravity.google/marketplace"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "aliases": ["figma-mcp", "figma-dev-mode"],
+      "listingUrl": "https://antigravity.google/marketplace/figma",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://antigravity.google/marketplace"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "aliases": ["stripe-agent-toolkit", "stripe-official"],
+      "listingUrl": "https://antigravity.google/marketplace/stripe",
+      "lastVerified": "2026-12-26",
+      "sourceUrl": "https://antigravity.google/marketplace"
+    }
+  ]
+}

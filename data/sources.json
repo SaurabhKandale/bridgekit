@@ -1,0 +1,61 @@
+{
+  "sources": [
+    {
+      "id": "claude-plugins-official",
+      "label": "Anthropic Official Claude Plugins",
+      "type": "github-monorepo",
+      "defaultKind": "plugin",
+      "owner": "anthropics",
+      "repo": "claude-plugins-official",
+      "branch": "main",
+      "pluginsPath": "plugins",
+      "marketplaceName": "claude-plugins-official",
+      "enabled": true
+    },
+    {
+      "id": "knowledge-work-plugins",
+      "label": "Anthropic Knowledge Work Plugins",
+      "type": "github-monorepo",
+      "defaultKind": "plugin",
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "branch": "main",
+      "pluginsPath": "plugins",
+      "marketplaceName": "knowledge-work-plugins",
+      "enabled": true
+    },
+    {
+      "id": "anthropic-skills",
+      "label": "Anthropic Official Skills",
+      "type": "github-monorepo",
+      "defaultKind": "skill",
+      "owner": "anthropics",
+      "repo": "skills",
+      "branch": "main",
+      "pluginsPath": "skills",
+      "enabled": true
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "label": "UI/UX Pro Max Skill",
+      "type": "github-repo",
+      "defaultKind": "skill",
+      "owner": "nextlevelbuilder",
+      "repo": "ui-ux-pro-max-skill",
+      "branch": "main",
+      "pluginsPath": ".claude/skills/ui-ux-pro-max",
+      "enabled": true
+    },
+    {
+      "id": "mcp-official-servers",
+      "label": "Model Context Protocol Reference Servers",
+      "type": "github-monorepo",
+      "defaultKind": "mcp-server",
+      "owner": "modelcontextprotocol",
+      "repo": "servers",
+      "branch": "main",
+      "pluginsPath": "src",
+      "enabled": true
+    }
+  ]
+}

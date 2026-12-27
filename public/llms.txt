@@ -1,0 +1,14 @@
+# Bridgekit
+
+> Open-source directory for finding and installing plugins, skills (`SKILL.md`), and Model Context Protocol (MCP) servers in Google Antigravity, Cursor, Claude Code, and OpenAI Codex.
+
+## Machine-Readable Catalog
+- [Full JSON Catalog](./catalog.json): Complete index of 100+ plugins, skills, and MCP servers with per-agent install commands, compatibility statuses, prerequisites, required environment variables, trust tiers, and pinned commit SHAs.
+
+## Main Sections
+- Plugins (`#/plugins`): Complete tool bundles for code review, language support, and workflows.
+- Skills (`#/skills`): Step-by-step `SKILL.md` instruction guides for coding agents.
+- MCP Servers (`#/mcp`): External Model Context Protocol tool servers for databases, browsers, docs, and cloud platforms.
+
+## How AI Coding Agents Can Use Bridgekit
+Fetch `./catalog.json` directly (no authentication required), filter `.plugins[]` by `kind` (`plugin` | `skill` | `mcp-server`), `category`, or `compatibility.overallStatus` (`ready` | `partial` | `sse-cursor-only` | `native-exists` | `upstream-only`), and read the ready-to-run command from `installCommands.<agent>`.
